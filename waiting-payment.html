@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Atelier - Checkout</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fd8ca0",
+                        "outline-variant": "#d5c2c4",
+                        "tertiary-container": "#dfccce",
+                        "surface": "#fbf9f7",
+                        "on-tertiary-container": "#645657",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#663a43",
+                        "surface-container": "#efedec",
+                        "on-surface-variant": "#514345",
+                        "surface-variant": "#e4e2e0",
+                        "surface-bright": "#fbf9f7",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#f4b6c1",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffc0cb",
+                        "on-primary-fixed": "#330f19",
+                        "tertiary": "#695b5d",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-secondary-container": "#772237",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "on-primary-container": "#7b4b55",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "surface-dim": "#dbdad8",
+                        "inverse-surface": "#30302f",
+                        "inverse-on-surface": "#f2f0ee",
+                        "background": "#fbf9f7",
+                        "secondary": "#9c3f53",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-tertiary-fixed": "#23191b",
+                        "surface-tint": "#81515a",
+                        "on-background": "#1b1c1b",
+                        "outline": "#837375",
+                        "tertiary-fixed": "#f2dee0",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "primary": "#81515a",
+                        "surface-container-high": "#e9e8e6",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-container-low": "#f5f3f1",
+                        "primary-fixed": "#ffd9df",
+                        "on-secondary-fixed": "#400013",
+                        "on-surface": "#1b1c1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Quicksand"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "title-md": ["Quicksand"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+
+        .glass-panel {
+            background: rgba(251, 249, 247, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .glow-shadow {
+            box-shadow: 0 20px 40px rgba(129, 81, 90, 0.15);
+        }
+
+        .pink-glow {
+            box-shadow: 0 10px 25px rgba(255, 192, 203, 0.4);
+        }
+
+        .input-focus-ring:focus-within {
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 0 2px theme('colors.primary-container');
+        }
+
+        .radio-custom:checked+div {
+            border-color: theme('colors.primary');
+            background-color: theme('colors.primary-fixed');
+        }
+
+        .radio-custom:checked+div .radio-dot {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Modal Animation */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+        }
+
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-leave {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-leave-active {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.3s ease-in;
+        }
+
+        .overlay-enter {
+            opacity: 0;
+        }
+
+        .overlay-enter-active {
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay-leave {
+            opacity: 1;
+        }
+
+        .overlay-leave-active {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+            <!-- Mobile Menu Placeholder -->
+            <div class="md:hidden flex-1">
+                <button id="mobile-menu-toggle"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-1 items-center gap-stack-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">Shop</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">New In</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="club.html">Lovelle Club</a>
+            </div>
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+                <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                    href="index.html">Lovelle Atelier</a>
+            </div>
+            <!-- Trailing Icons -->
+            <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+                <button onclick="window.location.href='chat.html'"
+                    class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="absolute top-1 right-1 flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                </button>
+                <button onclick="window.location.href='favorite.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                </button>
+                <button onclick="window.location.href='cart.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </button>
+                <button onclick="window.location.href='profile.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow pt-[76px] pb-stack-lg px-container-margin max-w-7xl mx-auto w-full relative z-10">
+        <!-- Step Indicator -->
+        <div class="flex items-center justify-center gap-4 mb-stack-lg pt-8">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label-md text-label-md">
+                    <span class="material-symbols-outlined text-sm font-bold">check</span>
+                </div>
+                <span class="font-title-md text-title-md text-primary">Shipping done</span>
+            </div>
+            <div class="h-[2px] w-12 bg-primary-fixed"></div>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md pink-glow">
+                    2</div>
+                <span class="font-title-md text-title-md text-primary">Payment</span>
+            </div>
+            <div class="h-[2px] w-12 bg-surface-container-highest"></div>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+                    3</div>
+                <span class="font-title-md text-title-md text-on-surface-variant">Confirmation</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+            <!-- Left Column: Forms -->
+            <div class="lg:col-span-7 flex flex-col gap-stack-md">
+                <section class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow flex flex-col gap-6">
+                    <div class="text-center space-y-2">
+                        <h2 class="font-headline-lg-mobile md:font-headline-lg text-on-background">Menunggu Pembayaran
+                        </h2>
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-full animate-pulse">
+                            <span class="material-symbols-outlined text-sm">schedule</span>
+                            <span id="countdown-timer" class="font-label-md">Bayar dalam 23:59:59</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-b border-surface-variant py-6 space-y-4">
+                        <div>
+                            <p class="text-sm text-on-surface-variant mb-1">Metode Pembayaran</p>
+                            <p id="payment-display-method" class="font-title-md text-on-background">Bank Transfer: BCA
+                                Virtual Account</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-on-surface-variant mb-1">Nomor Virtual Account</p>
+                            <div class="flex items-center justify-between bg-surface-container-low p-4 rounded-lg">
+                                <span id="va-number"
+                                    class="font-price-display text-primary tracking-wider text-xl">1234567890</span>
+                                <button onclick="copyVA()"
+                                    class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-xs hover:bg-secondary transition-colors btn-press">Salin</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Guides -->
+                    <div class="space-y-4">
+                        <div class="border-b border-surface-variant pb-4">
+                            <button onclick="toggleAccordion('m-banking-steps')"
+                                class="flex items-center justify-between w-full text-left group">
+                                <span class="font-title-md text-sm text-on-background">Cara Pembayaran via
+                                    m-Banking</span>
+                                <span id="m-banking-steps-icon"
+                                    class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">expand_more</span>
+                            </button>
+                            <div id="m-banking-steps"
+                                class="hidden mt-4 pl-2 space-y-2 text-sm text-on-surface-variant leading-relaxed list-decimal font-body-md">
+                                <p>1. Buka aplikasi m-Banking di ponsel Anda.</p>
+                                <p>2. Pilih menu <strong>Transfer</strong> &gt; <strong>Virtual Account</strong>.</p>
+                                <p>3. Masukkan nomor Virtual Account <strong
+                                        class="text-primary font-mono select-all">1234567890</strong>.</p>
+                                <p>4. Konfirmasi jumlah tagihan sebesar <strong>Rp 1.458.000</strong> dan masukkan PIN
+                                    Anda.</p>
+                                <p>5. Pembayaran selesai! Simpan bukti transaksi Anda. 🌸</p>
+                            </div>
+                        </div>
+                        <div class="border-b border-surface-variant pb-4">
+                            <button onclick="toggleAccordion('atm-steps')"
+                                class="flex items-center justify-between w-full text-left group">
+                                <span class="font-title-md text-sm text-on-background">Cara Pembayaran via ATM</span>
+                                <span id="atm-steps-icon"
+                                    class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">expand_more</span>
+                            </button>
+                            <div id="atm-steps"
+                                class="hidden mt-4 pl-2 space-y-2 text-sm text-on-surface-variant leading-relaxed font-body-md">
+                                <p>1. Masukkan kartu ATM dan PIN Anda di mesin ATM.</p>
+                                <p>2. Pilih menu <strong>Transaksi Lainnya</strong> &gt; <strong>Transfer</strong> &gt;
+                                    <strong>Ke Rekening Virtual Account</strong>.</p>
+                                <p>3. Masukkan nomor Virtual Account <strong
+                                        class="text-primary font-mono">1234567890</strong>.</p>
+                                <p>4. Periksa nominal transfer dan nama penerima, lalu konfirmasi transaksi.</p>
+                                <p>5. Ambil struk bukti pembayaran Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="lg:col-span-5">
+                <div class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow sticky top-[120px]">
+                    <h2
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-stack-md border-b border-surface-variant pb-4">
+                        Konfirmasi produk</h2>
+                    <div class="space-y-4 mb-stack-md">
+                        <!-- Item 1 -->
+                        <div class="flex gap-4 items-start">
+                            <div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0">
+                                <img alt="Ivory Silk Slip Dress" class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ7-E5QYwVCirilRsDXKnIa5jY_pAckR6DAUsdsVTxCRZPhMSFciGqfbamlHqjBmgWzz7bhkg_TFWwLAZeoiW-ClejYvECXOVK-q4RhW8CyUPHORvFtuzBJHRqbYGCKXh0XWZQNUqfpoLQR4dRFqf0oCoJrhaClfsWWIjoepyUX3c_j36E11yy6R2YcY4ErqSFl9g25VAN4__sHh19l-p9qhSGLckPija67OLX7Ymu9VEqcQ-ZHjGiHr3AmS2D7t0zjGGidoTLSTSj" />
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-title-md text-on-background text-base leading-tight mb-1">Silk Slip
+                                    Dress</h3>
+                                <p class="text-sm text-on-surface-variant mb-2">Color: Ivory | Size: S</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-on-surface-variant">Qty: 1</span>
+                                    <span class="font-price-display text-primary text-lg">Rp 850.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="flex gap-4 items-start">
+                            <div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0">
+                                <img alt="Dusty Rose Lace Top" class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLUbO98IDNCiDdZe9o1x2KvXatnTSjzF-SGbLnzNRd0QqWECI0fADtAahvrSHgKVblBcr2iFXihde0uPA8KPyXJOYNyd-Vzp5u74cqHsf2P4PfyhdWovsfqVbh5zozaHeBPnTCPV7dDC7hksv2y2Dp1qSx_M2orqpCj9deqgluN3oNyQoXDK-nGbbn__qSLkKAFAoSr7ia4wJXuu3Pa62ZqV9cZxvA8dp_xoryoWIMoEdDIywPeHlgXT9JxYCApqWeh18jjdjDJOQQ" />
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-title-md text-on-background text-base leading-tight mb-1">Dusty Rose
+                                    Lace Top</h3>
+                                <p class="text-sm text-on-surface-variant mb-2">Color: Dusty Rose | Size: M</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-on-surface-variant">Qty: 1</span>
+                                    <span class="font-price-display text-primary text-lg">Rp 450.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="border-t border-surface-variant pt-4 space-y-2 mb-stack-md">
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Subtotal</span>
+                            <span>Rp 1.300.000</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Shipping</span>
+                            <span id="summary-shipping">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Tax (11%)</span>
+                            <span>Rp 143.000</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-surface-variant mt-4">
+                            <span class="font-title-md text-on-background">Grand Total</span>
+                            <span id="summary-grandtotal" class="font-price-display text-secondary text-2xl">Rp
+                                1.458.000</span>
+                        </div>
+                    </div>
+
+                    <button
+                        class="w-full bg-primary hover:bg-secondary text-on-primary font-label-md text-label-md py-4 rounded-full flex items-center justify-center gap-2 transition-all duration-300 pink-glow active:scale-95"
+                        id="placeOrderBtn">
+                        <span class="material-symbols-outlined text-lg">check_circle</span>
+                        Saya Sudah Bayar
+                    </button>
+                    <p class="text-center text-xs text-on-surface-variant mt-4 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">verified_user</span>
+                        Secure &amp; Encrypted Checkout
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <!-- Aha Moment Modal Overlay -->
+    <div class="fixed inset-0 bg-surface/90 backdrop-blur-sm z-[100] flex items-center justify-center hidden p-4"
+        id="modalOverlay">
+        <div class="bg-surface-container-lowest rounded-xl p-8 md:p-12 max-w-md w-full text-center relative pink-glow border border-primary-container shadow-2xl"
+            id="modalContent">
+            <button class="absolute top-4 right-4 text-on-surface-variant hover:text-primary transition-colors"
+                id="closeModalBtn">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="mb-6 flex justify-center">
+                <div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-4xl">volunteer_activism</span>
+                </div>
+            </div>
+            <h2 class="font-display-lg text-headline-lg-mobile text-primary mb-2">Verifying your payment...</h2>
+            <p class="text-on-surface-variant mb-8 italic text-sm">Validating with Bank gateway securely</p>
+
+            <!-- Mock Secure Payment Field -->
+            <div
+                class="bg-surface-container-low rounded-DEFAULT p-4 border border-outline-variant text-left mb-6 relative overflow-hidden">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-transparent via-primary-container/20 to-transparent -translate-x-full animate-[shimmer_2s_infinite]">
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Secure
+                        Verification</span>
+                    <span class="material-symbols-outlined text-primary text-sm">lock_clock</span>
+                </div>
+                <div class="h-2 bg-surface-variant rounded-full overflow-hidden">
+                    <div class="h-full bg-primary w-2/3 animate-pulse"></div>
+                </div>
+                <p class="text-xs text-center mt-3 text-on-surface-variant">Verifying transaction securely via
+                    LovellePay...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal & Countdown Logic
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Load checkout parameters
+        window.addEventListener('DOMContentLoaded', () => {
+            const paymentType = localStorage.getItem('lovelle_checkout_payment') || 'Bank Transfer';
+            const shippingCost = parseInt(localStorage.getItem('lovelle_checkout_shipping_cost') || '15000');
+
+            document.getElementById('payment-display-method').innerText = `${paymentType}: BCA Virtual Account`;
+            document.getElementById('summary-shipping').innerText = `Rp ${shippingCost.toLocaleString('id-ID')}`;
+
+            const grandTotal = 1300000 + shippingCost + 143000;
+            document.getElementById('summary-grandtotal').innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+
+            // Setup dynamic random virtual account number
+            let vaNum = localStorage.getItem('lovelle_checkout_va');
+            if (!vaNum) {
+                vaNum = '80777' + Math.floor(1000000 + Math.random() * 9000000);
+                localStorage.setItem('lovelle_checkout_va', vaNum);
+            }
+            document.getElementById('va-number').innerText = vaNum;
+
+            startCountdown();
+        });
+
+        function toggleAccordion(id) {
+            const accordion = document.getElementById(id);
+            const icon = document.getElementById(`${id}-icon`);
+            if (accordion.classList.contains('hidden')) {
+                accordion.classList.remove('hidden');
+                icon.innerText = 'expand_less';
+            } else {
+                accordion.classList.add('hidden');
+                icon.innerText = 'expand_more';
+            }
+        }
+
+        function copyVA() {
+            const vaText = document.getElementById('va-number').innerText;
+            navigator.clipboard.writeText(vaText).then(() => {
+                alert(`Nomor Virtual Account ${vaText} telah disalin! 🎀`);
+            }).catch(err => {
+                console.error('Copy failed: ', err);
+            });
+        }
+
+        // Dynamic timer simulation
+        let secondsLeft = 86399; // 23 hours 59 mins 59 secs
+        function startCountdown() {
+            const timerText = document.getElementById('countdown-timer');
+            const interval = setInterval(() => {
+                if (secondsLeft <= 0) {
+                    clearInterval(interval);
+                    timerText.innerText = 'Waktu pembayaran telah habis!';
+                    return;
+                }
+                secondsLeft--;
+                const hours = Math.floor(secondsLeft / 3600);
+                const minutes = Math.floor((secondsLeft % 3600) / 60);
+                const secs = secondsLeft % 60;
+
+                const hoursStr = String(hours).padStart(2, '0');
+                const minutesStr = String(minutes).padStart(2, '0');
+                const secsStr = String(secs).padStart(2, '0');
+
+                timerText.innerText = `Bayar dalam ${hoursStr}:${minutesStr}:${secsStr}`;
+            }, 1000);
+        }
+
+        function openModal() {
+            modalOverlay.classList.remove('hidden');
+
+            // Trigger animation classes
+            requestAnimationFrame(() => {
+                modalOverlay.classList.add('overlay-enter');
+                modalOverlay.classList.add('overlay-enter-active');
+                modalContent.classList.add('modal-enter');
+                modalContent.classList.add('modal-enter-active');
+
+                setTimeout(() => {
+                    modalOverlay.classList.remove('overlay-enter', 'overlay-enter-active');
+                    modalContent.classList.remove('modal-enter', 'modal-enter-active');
+                }, 400);
+            });
+
+            // Clear local storage cart since checkout is paid
+            localStorage.removeItem('lovelle_cart');
+
+            // Redirect to tracking page after 2.5 seconds
+            setTimeout(() => {
+                window.location.href = 'tracking.html';
+            }, 2500);
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('overlay-leave', 'overlay-leave-active');
+            modalContent.classList.add('modal-leave', 'modal-leave-active');
+
+            setTimeout(() => {
+                modalOverlay.classList.remove('overlay-leave', 'overlay-leave-active');
+                modalContent.classList.remove('modal-leave', 'modal-leave-active');
+                modalOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        placeOrderBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal();
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+    </script>
+</body>
+
+</html>

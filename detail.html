@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ethereal Lace Midi | Lovelle Atelier</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#f4b6c1",
+                        "tertiary-container": "#dfccce",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "outline": "#837375",
+                        "on-tertiary-container": "#645657",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-primary-fixed": "#330f19",
+                        "surface-container-highest": "#e4e2e0",
+                        "surface-container": "#efedec",
+                        "primary": "#81515a",
+                        "outline-variant": "#d5c2c4",
+                        "surface-container-low": "#f5f3f1",
+                        "on-background": "#1b1c1b",
+                        "surface-dim": "#dbdad8",
+                        "inverse-surface": "#30302f",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-tertiary-fixed": "#23191b",
+                        "primary-container": "#ffc0cb",
+                        "on-secondary-container": "#772237",
+                        "tertiary-fixed": "#f2dee0",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#695b5d",
+                        "primary-fixed": "#ffd9df",
+                        "on-surface-variant": "#514345",
+                        "secondary": "#9c3f53",
+                        "on-surface": "#1b1c1b",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd8ca0",
+                        "surface-variant": "#e4e2e0",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#7b4b55",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e9e8e6",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#81515a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fbf9f7",
+                        "on-secondary-fixed": "#400013",
+                        "on-primary-fixed-variant": "#663a43",
+                        "surface": "#fbf9f7",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fbf9f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "display-lg": ["Quicksand"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "title-md": ["Quicksand"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDFB;
+        }
+
+        .glow-shadow {
+            box-shadow: 0 20px 40px -15px rgba(129, 81, 90, 0.15);
+        }
+
+        .primary-glow {
+            box-shadow: 0 10px 25px -5px rgba(253, 140, 160, 0.4);
+        }
+
+        .gingham-bg {
+            background-image: linear-gradient(45deg, #fff5f6 25%, transparent 25%), linear-gradient(-45deg, #fff5f6 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #fff5f6 75%), linear-gradient(-45deg, transparent 75%, #fff5f6 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-soft {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.02);
+            }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-on-surface antialiased overflow-x-hidden">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+            <!-- Mobile Menu Placeholder -->
+            <div class="md:hidden flex-1">
+                <button id="mobile-menu-toggle"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-1 items-center gap-stack-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">Shop</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">New In</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="club.html">Lovelle Club</a>
+            </div>
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+                <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                    href="index.html">Lovelle Atelier</a>
+            </div>
+            <!-- Trailing Icons -->
+            <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+                <button onclick="window.location.href='chat.html'"
+                    class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="absolute top-1 right-1 flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                </button>
+                <button onclick="window.location.href='favorite.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                </button>
+                <button onclick="window.location.href='cart.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </button>
+                <button onclick="window.location.href='profile.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <main class="pt-[120px] pb-stack-lg max-w-7xl mx-auto px-container-margin">
+        <!-- 2-Column Split Product Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <!-- Left Column: Visuals -->
+            <div class="space-y-6">
+                <div class="relative aspect-[3/4] overflow-hidden rounded-lg glow-shadow group">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Ethereal Lace Midi dress main view" id="main-product-image"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNnae_UpuivnHU8UII5o_uFiPKBxODd51jOO43sQrDHo0cEhzhH_baM8jhTkiu_akVFqU9yj2bSFSnGLk_UtjhH728UTY0CLs6LJlKyy9IG6JJkZd-OljPLPjfiNHkW2Ou3Cih1wE_-kHQTuN0fNSwk2bGanUMNkZewF7qrP1vpg-Uzmdtp6okRwMm0iQ5WwFrCY6BtxwyJ4lWFinjS5_fDKPmJGGaJctPI1_Yf-wH28KTq6SC_UE6OoxmSHcCmwYIvtj3hIIR4Iz6" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent pointer-events-none">
+                    </div>
+                </div>
+                <!-- Thumbnails -->
+                <div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+                    <button
+                        class="flex-shrink-0 w-20 h-24 rounded-lg border-2 border-primary overflow-hidden transition-all thumbnail-btn"
+                        onclick="changeImage(this, 'https://lh3.googleusercontent.com/aida-public/AB6AXuDNnae_UpuivnHU8UII5o_uFiPKBxODd51jOO43sQrDHo0cEhzhH_baM8jhTkiu_akVFqU9yj2bSFSnGLk_UtjhH728UTY0CLs6LJlKyy9IG6JJkZd-OljPLPjfiNHkW2Ou3Cih1wE_-kHQTuN0fNSwk2bGanUMNkZewF7qrP1vpg-Uzmdtp6okRwMm0iQ5WwFrCY6BtxwyJ4lWFinjS5_fDKPmJGGaJctPI1_Yf-wH28KTq6SC_UE6OoxmSHcCmwYIvtj3hIIR4Iz6')">
+                        <img class="w-full h-full object-cover" alt="Front view details"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOok1Lw1ERj8rwvsLNtD9Sq87SyFgXqkxhhQ4vZigVHX2AAlvD_xZw8Q8UJv7iMiEIxE3mFmR_hDwtjTHIbosQuYVCeByg7cCAXWgRe9prET8EtAdnAG5bh0piE6cDJTFohBJtdFRBOmPpzeVR8zgBzklro-eXXaja1ZK-WGFRTKzFbO0qo8amOX8umqLMgfEw4bWjrzXHlyXRpIYLjuBs-8tZt37Kyqzclr0D_LeMG--7A7zESQHLOElKdp4vYpergIdb4ks7i7Ct" />
+                    </button>
+                    <button
+                        class="flex-shrink-0 w-20 h-24 rounded-lg border-2 border-transparent hover:border-primary-container overflow-hidden transition-all thumbnail-btn"
+                        onclick="changeImage(this, 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCXm2o-tny2hAfNuURUH5BQxfQyeNPd13aDemY1FnyZxldEVY5fxwi4q7_hQCztyzIipxSQcxMkcJjfNpRvkfOqY0J5bpMMbpq-ZhyczuhSRVpOAjvFA57yHpMeU7g1MD0LK4KkUtx_HJdjtFc251qhPX-408Ljbg-PESIdKqsyg6RH_QKuZ_I-ffB4sz9oUO9ClMw5FoOjnXcFMypPLWAzeSj9WPOGuSG5fenW1Oplksg6hmyXROVRgEbG9hZxaigInS4b3K7VoFh')">
+                        <img class="w-full h-full object-cover" alt="Detail texture view"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCXm2o-tny2hAfNuURUH5BQxfQyeNPd13aDemY1FnyZxldEVY5fxwi4q7_hQCztyzIipxSQcxMkcJjfNpRvkfOqY0J5bpMMbpq-ZhyczuhSRVpOAjvFA57yHpMeU7g1MD0LK4KkUtx_HJdjtFc251qhPX-408Ljbg-PESIdKqsyg6RH_QKuZ_I-ffB4sz9oUO9ClMw5FoOjnXcFMypPLWAzeSj9WPOGuSG5fenW1Oplksg6hmyXROVRgEbG9hZxaigInS4b3K7VoFh" />
+                    </button>
+                    <button
+                        class="flex-shrink-0 w-20 h-24 rounded-lg border-2 border-transparent hover:border-primary-container overflow-hidden transition-all thumbnail-btn"
+                        onclick="changeImage(this, 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZu5hYX1nNNbLkAhw1mkv1YX0Z0oydh4ja4WMUd1JtfMs3EMSlH3NiDm0rzgW-hrtRWmcrfdlu5iasnjGJqnGUvKtw-_UaUqR0fVMOdGTTgxtA9sWfRrTDdGBPEiDD8FdAnR7LJOcArJIj6q2xdGTBcQE6iHgEiKbTXzv77eQFUrPf7coo_57-DxpPA4og93HIyhWa0EoVT2eqvI_aQsbpBV3mEstAd02mnw_b7mK9p7s2-h0MQHR8vdSVbQPezlfUtFywAFpNZiO1')">
+                        <img class="w-full h-full object-cover" alt="Back details view"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZu5hYX1nNNbLkAhw1mkv1YX0Z0oydh4ja4WMUd1JtfMs3EMSlH3NiDm0rzgW-hrtRWmcrfdlu5iasnjGJqnGUvKtw-_UaUqR0fVMOdGTTgxtA9sWfRrTDdGBPEiDD8FdAnR7LJOcArJIj6q2xdGTBcQE6iHgEiKbTXzv77eQFUrPf7coo_57-DxpPA4og93HIyhWa0EoVT2eqvI_aQsbpBV3mEstAd02mnw_b7mK9p7s2-h0MQHR8vdSVbQPezlfUtFywAFpNZiO1" />
+                    </button>
+                    <button
+                        class="flex-shrink-0 w-20 h-24 rounded-lg border-2 border-transparent hover:border-primary-container overflow-hidden transition-all thumbnail-btn"
+                        onclick="changeImage(this, 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfpzlyHumlo0sL8g9TudcGXMA7Rm1Ma86_z3X68bx4x47QdtY3SwDtXd-lOFkLbQHDBDgqB1CrZXeY-u4tHEeaMyvF_11f4VFGJWDNwNAvvbVHVsc3R8zEybafrAIEGV1kJBe9qtClKSTpllxtk4oOt7VvqbLJzcAhj9ikY1pEAugyulmNoYmxZW5_sxzo_QnzqVPI1oJqa6JVbnOoJ78qaLn-Tf5VAkjVOohmoWdIn5P8hWKTJ15KPx6Z8sOTm8JFrLzwakO5LHsH')">
+                        <img class="w-full h-full object-cover" alt="Garden photoshoot model view"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfpzlyHumlo0sL8g9TudcGXMA7Rm1Ma86_z3X68bx4x47QdtY3SwDtXd-lOFkLbQHDBDgqB1CrZXeY-u4tHEeaMyvF_11f4VFGJWDNwNAvvbVHVsc3R8zEybafrAIEGV1kJBe9qtClKSTpllxtk4oOt7VvqbLJzcAhj9ikY1pEAugyulmNoYmxZW5_sxzo_QnzqVPI1oJqa6JVbnOoJ78qaLn-Tf5VAkjVOohmoWdIn5P8hWKTJ15KPx6Z8sOTm8JFrLzwakO5LHsH" />
+                    </button>
+                </div>
+            </div>
+            <!-- Right Column: Info & Triggers -->
+            <div class="lg:sticky lg:top-32 space-y-8">
+                <div>
+                    <h1 class="font-display-lg text-display-lg text-primary mb-2 italic">Ethereal Lace Midi 🎀</h1>
+                    <div class="flex items-center gap-4">
+                        <span class="font-price-display text-price-display text-secondary">Rp 1.800.000</span>
+                        <div class="bg-primary-container/30 px-3 py-1 rounded-full flex items-center gap-1">
+                            <span class="text-secondary text-sm">⭐</span>
+                            <span class="font-label-md text-label-md text-primary">4.9 (120 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-title-md text-title-md text-on-surface-variant">Select Size</h3>
+                    <div id="size-selector" class="flex gap-3">
+                        <button
+                            class="size-btn w-12 h-12 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-on-surface hover:border-primary transition-all active-size bg-primary text-white pulse-soft">S</button>
+                        <button
+                            class="size-btn w-12 h-12 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-on-surface hover:border-primary transition-all">M</button>
+                        <button
+                            class="size-btn w-12 h-12 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-on-surface hover:border-primary transition-all">L</button>
+                        <button
+                            class="size-btn w-12 h-12 rounded-full border-2 border-outline-variant flex items-center justify-center font-bold text-on-surface hover:border-primary transition-all">XL</button>
+                    </div>
+                </div>
+                <div class="space-y-4 text-on-surface-variant leading-relaxed">
+                    <p class="font-body-lg text-body-lg">
+                        Designed for the modern muse who finds magic in the details. This midi features intricate floral
+                        lace embroidery, a soft scalloped hemline, and a silhouette that cinches perfectly at the waist.
+                    </p>
+                    <p class="font-body-md text-body-md italic text-primary">
+                        Perfect for your weekend cafe dates 🌸
+                    </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <button onclick="addToCartAndRedirect()"
+                        class="w-full py-4 rounded-full border-2 border-primary text-primary font-bold text-lg hover:bg-primary/5 transition-all active:scale-95">
+                        Add to Cart
+                    </button>
+                    <button onclick="buyNowRedirect()"
+                        class="w-full py-4 rounded-full bg-secondary text-white font-bold text-lg primary-glow hover:bg-secondary/90 transition-all active:scale-95">
+                        Buy Now ✨
+                    </button>
+                </div>
+                <!-- Product Features Mini-Grid -->
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/30">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">eco</span>
+                        <span class="text-sm font-label-md">Eco-Lace Blend</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">local_shipping</span>
+                        <span class="text-sm font-label-md">Next Day Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Review Section -->
+        <section class="mt-stack-lg pt-stack-lg border-t border-outline-variant/20">
+            <h2 class="font-display-lg text-display-lg text-primary text-center mb-stack-md italic">Loved by Lovelle
+                Girls ✨</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Summary Card -->
+                <div
+                    class="lg:col-span-1 bg-surface-container-lowest p-8 rounded-lg glow-shadow flex flex-col items-center justify-center h-fit">
+                    <span class="text-6xl font-display-lg text-secondary">4.9</span>
+                    <div class="flex text-secondary my-2">
+                        <span class="material-symbols-outlined icon-fill">star</span>
+                        <span class="material-symbols-outlined icon-fill">star</span>
+                        <span class="material-symbols-outlined icon-fill">star</span>
+                        <span class="material-symbols-outlined icon-fill">star</span>
+                        <span class="material-symbols-outlined icon-fill">star</span>
+                    </div>
+                    <p class="text-on-surface-variant font-body-md">Based on 120 reviews</p>
+                    <div class="w-full mt-6 space-y-2">
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs w-4">5</span>
+                            <div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs w-4">4</span>
+                            <div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary w-[4%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs w-4">3</span>
+                            <div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary w-[1%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review Feed -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Review 1 -->
+                    <div class="bg-surface-container-low/50 p-6 rounded-lg border border-white/50 backdrop-blur-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-secondary font-bold">
+                                    A</div>
+                                <div>
+                                    <p class="font-bold">@amara_style</p>
+                                    <div class="flex text-secondary text-xs">
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-on-surface-variant">2 days ago</span>
+                        </div>
+                        <p class="text-primary text-sm font-label-md mb-2">Variant: Creamy Milk | Size: S</p>
+                        <p class="text-on-surface-variant font-body-md mb-4">Obsessed with the quality! It's so much
+                            softer than I expected. Wore it to a tea party and got so many compliments. 🎀</p>
+                        <div class="flex gap-2">
+                            <div
+                                class="w-20 h-24 rounded-md border-4 border-white shadow-sm -rotate-3 overflow-hidden bg-white">
+                                <img class="w-full h-full object-cover" alt="Customer selfie wearing the lace dress"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBro6-ylxaDcRdvBu9JBuQLHGKcLq1woEg0KdNOt7t33tL15UbzAqrSz0rUPUWjTlbpMCWMV3upq8YwZf8iAxiacm3ZnxbMJD7WcksjB6vi-ekDLqkt08kv8iks5Ric8sPL_mWWmeG4Mv7j0W58YUvwQMKE52_B8nYeN2gHvHNsappMUsg2oEmYUPg8yxSNWrsWxao7smoq4b4-1x7IcHWEdywPTEcGhTbryyI2RI0rgXXA9NnCmiKEIWUsm1CxZ37RlOWAoR4DK6s8" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-surface-container-low/50 p-6 rounded-lg border border-white/50 backdrop-blur-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-primary font-bold">
+                                    L</div>
+                                <div>
+                                    <p class="font-bold">@lily_luxe</p>
+                                    <div class="flex text-secondary text-xs">
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                        <span class="material-symbols-outlined text-[14px] icon-fill">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-on-surface-variant">1 week ago</span>
+                        </div>
+                        <p class="text-primary text-sm font-label-md mb-2">Variant: Creamy Milk | Size: M</p>
+                        <p class="text-on-surface-variant font-body-md">The lace is so delicate but the dress feels
+                            sturdy. It fits like a dream! Lovelle Atelier never misses. ✨</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div
+                class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Size Toggling
+        let selectedSize = 'S';
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-btn').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white', 'pulse-soft');
+                    b.classList.add('border-outline-variant');
+                });
+                btn.classList.add('bg-primary', 'text-white', 'pulse-soft');
+                btn.classList.remove('border-outline-variant');
+                selectedSize = btn.innerText;
+            });
+        });
+
+        // Image swapping
+        function changeImage(btn, src) {
+            const mainImg = document.getElementById('main-product-image');
+            mainImg.src = src;
+
+            // Update thumbnail styling
+            document.querySelectorAll('.thumbnail-btn').forEach(el => {
+                el.classList.remove('border-primary');
+                el.classList.add('border-transparent');
+            });
+            btn.classList.add('border-primary');
+            btn.classList.remove('border-transparent');
+        }
+
+        // Header scroll reveal logic
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.classList.add('-translate-y-full');
+            } else {
+                header.classList.remove('-translate-y-full');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Add to Cart helper
+        function addToCartAndRedirect() {
+            // Mock add item to cart storage
+            let cart = JSON.parse(localStorage.getItem('lovelle_cart')) || [];
+            // Add Ethereal Lace Midi if not exists
+            if (!cart.some(item => item.name === 'Ethereal Lace Midi')) {
+                cart.push({
+                    name: 'Ethereal Lace Midi',
+                    price: 1800000,
+                    size: selectedSize,
+                    quantity: 1,
+                    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDNnae_UpuivnHU8UII5o_uFiPKBxODd51jOO43sQrDHo0cEhzhH_baM8jhTkiu_akVFqU9yj2bSFSnGLk_UtjhH728UTY0CLs6LJlKyy9IG6JJkZd-OljPLPjfiNHkW2Ou3Cih1wE_-kHQTuN0fNSwk2bGanUMNkZewF7qrP1vpg-Uzmdtp6okRwMm0iQ5WwFrCY6BtxwyJ4lWFinjS5_fDKPmJGGaJctPI1_Yf-wH28KTq6SC_UE6OoxmSHcCmwYIvtj3hIIR4Iz6'
+                });
+                localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+            }
+            alert(`Successfully added Ethereal Lace Midi (Size ${selectedSize}) to your shopping bag! 🛍️`);
+            window.location.href = 'cart.html';
+        }
+
+        function buyNowRedirect() {
+            let cart = JSON.parse(localStorage.getItem('lovelle_cart')) || [];
+            if (!cart.some(item => item.name === 'Ethereal Lace Midi')) {
+                cart.push({
+                    name: 'Ethereal Lace Midi',
+                    price: 1800000,
+                    size: selectedSize,
+                    quantity: 1,
+                    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDNnae_UpuivnHU8UII5o_uFiPKBxODd51jOO43sQrDHo0cEhzhH_baM8jhTkiu_akVFqU9yj2bSFSnGLk_UtjhH728UTY0CLs6LJlKyy9IG6JJkZd-OljPLPjfiNHkW2Ou3Cih1wE_-kHQTuN0fNSwk2bGanUMNkZewF7qrP1vpg-Uzmdtp6okRwMm0iQ5WwFrCY6BtxwyJ4lWFinjS5_fDKPmJGGaJctPI1_Yf-wH28KTq6SC_UE6OoxmSHcCmwYIvtj3hIIR4Iz6'
+                });
+                localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+            }
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+
+</html>

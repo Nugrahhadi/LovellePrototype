@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Club | Lovelle Atelier</title>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts: Quicksand & Be Vietnam Pro -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#9c3f53",
+                        "on-error-container": "#93000a",
+                        "primary": "#81515a",
+                        "surface-variant": "#e4e2e0",
+                        "on-surface": "#1b1c1b",
+                        "on-background": "#1b1c1b",
+                        "surface-container-highest": "#e4e2e0",
+                        "primary-container": "#ffc0cb",
+                        "on-primary-fixed": "#330f19",
+                        "on-tertiary-container": "#645657",
+                        "surface-bright": "#fbf9f7",
+                        "surface-container-high": "#e9e8e6",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#695b5d",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#400013",
+                        "primary-fixed": "#ffd9df",
+                        "surface-container": "#efedec",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "background": "#fbf9f7",
+                        "on-primary-fixed-variant": "#663a43",
+                        "error": "#ba1a1a",
+                        "surface": "#fbf9f7",
+                        "inverse-primary": "#f4b6c1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f5f3f1",
+                        "outline": "#837375",
+                        "outline-variant": "#d5c2c4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "container-margin": "20px",
+                        "unit": "4px",
+                        "stack-lg": "48px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "title-md": ["Quicksand"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "display-lg": ["Quicksand"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDFB;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glow-shadow {
+            box-shadow: 0 20px 40px rgba(129, 81, 90, 0.15);
+        }
+
+        .card-glow-shadow {
+            box-shadow: 0 10px 30px rgba(129, 81, 90, 0.08);
+        }
+
+        .gingham-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 192, 203, 0.08) 25%, transparent 25%, transparent 75%, rgba(255, 192, 203, 0.08) 75%, rgba(255, 192, 203, 0.08)), repeating-linear-gradient(45deg, rgba(255, 192, 203, 0.08) 25%, #FFFDFB 25%, #FFFDFB 75%, rgba(255, 192, 203, 0.08) 75%, rgba(255, 192, 203, 0.08));
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body class="text-on-surface bg-background">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+            <!-- Mobile Menu Placeholder -->
+            <div class="md:hidden flex-1">
+                <button id="mobile-menu-toggle"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-1 items-center gap-stack-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">Shop</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">New In</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="club.html">Lovelle Club</a>
+            </div>
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+                <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                    href="index.html">Lovelle Atelier</a>
+            </div>
+            <!-- Trailing Icons -->
+            <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+                <button onclick="window.location.href='chat.html'"
+                    class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="absolute top-1 right-1 flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                </button>
+                <button onclick="window.location.href='favorite.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                </button>
+                <button onclick="window.location.href='cart.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </button>
+                <button onclick="window.location.href='profile.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-[76px] pb-stack-lg max-w-7xl mx-auto px-container-margin">
+
+        <!-- Hero Banner -->
+        <section
+            class="text-center mb-stack-lg flex flex-col items-center relative py-12 rounded-3xl overflow-hidden bg-primary-container/20 border border-primary-container/30">
+            <div class="absolute inset-0 gingham-pattern opacity-40 z-0"></div>
+            <div class="relative z-10 max-w-2xl px-6 flex flex-col items-center">
+                <span
+                    class="bg-secondary text-on-secondary font-label-md text-[12px] px-4 py-1 rounded-full mb-4 inline-block tracking-widest shadow-sm">LOYALTY
+                    MEMEBERSHIP</span>
+                <h1 class="font-display-lg text-headline-lg-mobile md:text-[40px] text-primary mb-4 leading-tight">Join
+                    the Inner Circle of Elegance</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-6">Step into a world curated for the
+                    romantic muse. Earn points, unlock archive drops, and receive customized boutique rewards with every
+                    purchase.</p>
+                <a href="#enroll"
+                    class="bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md px-8 py-3 rounded-full shadow-md transform transition-all hover:scale-[0.98] active:scale-95">Enroll
+                    Now</a>
+            </div>
+        </section>
+
+        <!-- Interactive Membership Checker -->
+        <section class="mb-stack-lg max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl p-8 card-glow-shadow border border-surface-variant/30">
+                <div class="text-center mb-6">
+                    <span class="material-symbols-outlined text-[36px] text-primary mb-2">auto_awesome</span>
+                    <h3 class="font-title-md text-title-md text-primary">Check Your Club Status</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant">Are you already a member? Enter your email
+                        to view your loyalty tier and points balance.</p>
+                </div>
+                <form id="checker-form" class="flex flex-col md:flex-row gap-3 max-w-lg mx-auto">
+                    <input id="checker-email" required
+                        class="flex-1 bg-surface-container-low border border-outline-variant rounded-full px-5 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md"
+                        placeholder="Enter your registered email..." type="email" />
+                    <button type="submit"
+                        class="bg-secondary hover:bg-secondary/90 text-on-secondary font-label-md text-sm px-6 py-3 rounded-full shadow-sm transition-colors whitespace-nowrap">Check
+                        Balance</button>
+                </form>
+                <!-- Results Pane -->
+                <div id="checker-result"
+                    class="hidden mt-6 p-4 rounded-2xl bg-surface-container-low border border-primary-container/20 text-center animate-fade-in">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Perks Grid -->
+        <section class="mb-stack-lg">
+            <h3 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary text-center mb-10">
+                Lovelle Club Privileges</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                <!-- Perk 1 -->
+                <div
+                    class="bg-white rounded-2xl p-6 card-glow-shadow border border-surface-variant/20 flex flex-col items-center text-center group hover:scale-[1.02] transition-transform duration-300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center text-primary mb-4">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <h4 class="font-title-md text-base text-on-surface mb-2 font-semibold">24h Early Access</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant">Shop our high-demand micro-luxury drops and
+                        restocks a whole day before the general public.</p>
+                </div>
+                <!-- Perk 2 -->
+                <div
+                    class="bg-white rounded-2xl p-6 card-glow-shadow border border-surface-variant/20 flex flex-col items-center text-center group hover:scale-[1.02] transition-transform duration-300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center text-primary mb-4">
+                        <span class="material-symbols-outlined">payments</span>
+                    </div>
+                    <h4 class="font-title-md text-base text-on-surface mb-2 font-semibold">Earn Points</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant">Earn 5 points for every Rp 15.000 spent.
+                        Redeem
+                        points for custom coupons, free shipping, and silk ribbon gifts.</p>
+                </div>
+                <!-- Perk 3 -->
+                <div
+                    class="bg-white rounded-2xl p-6 card-glow-shadow border border-surface-variant/20 flex flex-col items-center text-center group hover:scale-[1.02] transition-transform duration-300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center text-primary mb-4">
+                        <span class="material-symbols-outlined">cake</span>
+                    </div>
+                    <h4 class="font-title-md text-base text-on-surface mb-2 font-semibold">Birthday Ribbons</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant">Celebrate with a complimentary accessory and
+                        a surprise 20% discount code on your special day.</p>
+                </div>
+                <!-- Perk 4 -->
+                <div
+                    class="bg-white rounded-2xl p-6 card-glow-shadow border border-surface-variant/20 flex flex-col items-center text-center group hover:scale-[1.02] transition-transform duration-300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center text-primary mb-4">
+                        <span class="material-symbols-outlined">card_membership</span>
+                    </div>
+                    <h4 class="font-title-md text-base text-on-surface mb-2 font-semibold">Secret Archive</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant">Access members-only sales of past seasons'
+                        treasures and exclusive capsule samples.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enrollment Form -->
+        <section id="enroll" class="max-w-2xl mx-auto mb-stack-lg">
+            <div
+                class="bg-white rounded-3xl p-8 card-glow-shadow border border-surface-variant/30 relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-24 h-24 bg-primary-container/20 rounded-full blur-xl"></div>
+                <h3 class="font-display-lg text-headline-lg-mobile text-primary text-center mb-2">Create Your Account
+                </h3>
+                <p class="font-body-md text-center text-on-surface-variant mb-8">Register today and instantly receive
+                    <b>15% Off</b> your first elegant purchase.
+                </p>
+
+                <form id="enrollment-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-label-md text-xs text-on-surface-variant mb-1"
+                                for="first-name">First Name</label>
+                            <input id="first-name" required
+                                class="w-full bg-[#FFF5F6] border border-[#FFF5F6] text-on-surface rounded-full py-2 px-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md"
+                                type="text" placeholder="Sophie" />
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="last-name">Last
+                                Name</label>
+                            <input id="last-name" required
+                                class="w-full bg-[#FFF5F6] border border-[#FFF5F6] text-on-surface rounded-full py-2 px-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md"
+                                type="text" placeholder="Atelier" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="email">Email
+                            Address</label>
+                        <input id="email" required
+                            class="w-full bg-[#FFF5F6] border border-[#FFF5F6] text-on-surface rounded-full py-2 px-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md"
+                            type="email" placeholder="sophie@example.com" />
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="birthday">Date of
+                            Birth</label>
+                        <input id="birthday" required
+                            class="w-full bg-[#FFF5F6] border border-[#FFF5F6] text-on-surface rounded-full py-2 px-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md"
+                            type="date" />
+                    </div>
+                    <div>
+                        <span class="block font-label-md text-xs text-on-surface-variant mb-2">My Aesthetic
+                            Interest</span>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <label
+                                class="flex items-center gap-2 bg-[#FFF5F6] border border-outline-variant/30 rounded-full px-4 py-2 text-sm text-on-surface-variant cursor-pointer select-none">
+                                <input class="text-primary focus:ring-primary rounded-full" type="checkbox"
+                                    name="interest" value="tops" /> Tops
+                            </label>
+                            <label
+                                class="flex items-center gap-2 bg-[#FFF5F6] border border-outline-variant/30 rounded-full px-4 py-2 text-sm text-on-surface-variant cursor-pointer select-none">
+                                <input class="text-primary focus:ring-primary rounded-full" type="checkbox"
+                                    name="interest" value="dresses" /> Dresses
+                            </label>
+                            <label
+                                class="flex items-center gap-2 bg-[#FFF5F6] border border-outline-variant/30 rounded-full px-4 py-2 text-sm text-on-surface-variant cursor-pointer select-none">
+                                <input class="text-primary focus:ring-primary rounded-full" type="checkbox"
+                                    name="interest" value="skirts" /> Skirts
+                            </label>
+                            <label
+                                class="flex items-center gap-2 bg-[#FFF5F6] border border-outline-variant/30 rounded-full px-4 py-2 text-sm text-on-surface-variant cursor-pointer select-none">
+                                <input class="text-primary focus:ring-primary rounded-full" type="checkbox"
+                                    name="interest" value="accessories" /> Accessories
+                            </label>
+                        </div>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <button type="submit"
+                            class="w-full max-w-sm bg-primary hover:bg-primary/90 text-on-primary font-label-md text-sm px-8 py-3 rounded-full shadow-md transition-transform transform active:scale-95">Enroll
+                            & Claim 15% Off</button>
+                    </div>
+                </form>
+
+                <!-- Success Modal Overlay inside form card -->
+                <div id="success-card"
+                    class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 text-center">
+                    <span class="material-symbols-outlined text-[64px] text-primary mb-2">check_circle</span>
+                    <h4 class="font-display-lg text-headline-lg-mobile text-primary mb-2">Welcome to Lovelle Club!</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant max-w-md mb-6">Your registration is complete.
+                        Here is your 15% off voucher code for your first purchase:</p>
+                    <div
+                        class="bg-primary-container/30 border border-primary-container text-primary px-6 py-3 rounded-2xl font-display-lg text-lg tracking-wider mb-6 relative">
+                        <span id="promo-code" class="font-bold select-all">LOVELLECLUB15</span>
+                    </div>
+                    <button onclick="dismissSuccess()"
+                        class="bg-primary text-on-primary font-label-md text-sm px-6 py-2 rounded-full hover:bg-primary/95 transition-colors">Start
+                        Shopping 🎀</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="max-w-3xl mx-auto mb-stack-lg">
+            <h3 class="font-display-lg text-headline-lg-mobile text-primary text-center mb-8">Frequently Asked Questions
+            </h3>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-outline-variant/40 rounded-2xl bg-white overflow-hidden shadow-sm">
+                    <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="font-title-md text-base text-primary font-semibold">What is the Lovelle
+                            Club?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div
+                        class="faq-content hidden px-6 pb-4 text-sm font-body-md text-on-surface-variant border-t border-outline-variant/10 pt-2 leading-relaxed">
+                        Lovelle Club is our free loyalty membership designed to offer exclusive perks, early access to
+                        new collections, and points on purchases. You earn rewards and tier upgrades the more you shop.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-outline-variant/40 rounded-2xl bg-white overflow-hidden shadow-sm">
+                    <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="font-title-md text-base text-primary font-semibold">How do I earn points?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div
+                        class="faq-content hidden px-6 pb-4 text-sm font-body-md text-on-surface-variant border-t border-outline-variant/10 pt-2 leading-relaxed">
+                        Every member earns 5 loyalty points for every Rp 15.000 spent in our online boutique or pop-up
+                        stores.
+                        Points are automatically credited to your email account once your order is processed.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-outline-variant/40 rounded-2xl bg-white overflow-hidden shadow-sm">
+                    <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="font-title-md text-base text-primary font-semibold">Do my points expire?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div
+                        class="faq-content hidden px-6 pb-4 text-sm font-body-md text-on-surface-variant border-t border-outline-variant/10 pt-2 leading-relaxed">
+                        Yes, loyalty points expire after 12 months of account inactivity. Making a purchase, referring a
+                        friend, or reviewing an item will keep your account active!
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="border border-outline-variant/40 rounded-2xl bg-white overflow-hidden shadow-sm">
+                    <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="font-title-md text-base text-primary font-semibold">How do I claim my birthday
+                            gift?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div
+                        class="faq-content hidden px-6 pb-4 text-sm font-body-md text-on-surface-variant border-t border-outline-variant/10 pt-2 leading-relaxed">
+                        Simply enter your birthday during registration. On the 1st day of your birth month, we will
+                        email you a unique code to add a free silk ribbon accessory to any order, plus a 20% discount
+                        code.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div
+                class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        toggleBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Interactive Status Checker Logic
+        const checkerForm = document.getElementById('checker-form');
+        const checkerEmail = document.getElementById('checker-email');
+        const checkerResult = document.getElementById('checker-result');
+
+        const mockDatabase = {
+            'member@lovelle.com': {
+                name: 'Charlotte Rose',
+                tier: 'Rose Gold Muse ✨',
+                points: '320 points',
+                nextReward: 'Free Express Shipping (unlocks at 400 points)',
+                colorClass: 'text-primary'
+            },
+            'gold@lovelle.com': {
+                name: 'Genevieve Lace',
+                tier: 'Coquette Platinum 👑',
+                points: '1,240 points',
+                nextReward: 'Exclusive Satin Ribbons Set (already unlocked!)',
+                colorClass: 'text-secondary'
+            }
+        };
+
+        checkerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = checkerEmail.value.toLowerCase().trim();
+            checkerResult.classList.remove('hidden');
+
+            if (mockDatabase[email]) {
+                const user = mockDatabase[email];
+                checkerResult.innerHTML = `
+                <div class="space-y-2">
+                    <p class="font-body-md text-sm text-on-surface-variant">Welcome back, <strong class="text-on-surface">${user.name}</strong>!</p>
+                    <div class="flex justify-center items-center gap-2">
+                        <span class="text-sm font-label-md ${user.colorClass} bg-primary-container/30 px-3 py-1 rounded-full">${user.tier}</span>
+                        <span class="text-sm font-label-md text-primary bg-primary-container/20 px-3 py-1 rounded-full">${user.points}</span>
+                    </div>
+                    <p class="text-xs text-on-surface-variant mt-2">✨ Next Milestone: <strong>${user.nextReward}</strong></p>
+                </div>
+            `;
+            } else {
+                checkerResult.innerHTML = `
+                <div class="space-y-2">
+                    <p class="font-body-md text-sm text-red-600">Email not found in our database.</p>
+                    <p class="text-xs text-on-surface-variant">Belum punya akun? <a class="text-primary font-bold hover:underline" href="register.html">Daftar di sini</a> untuk bergabung dengan Lovelle Club! 💌</p>
+                </div>
+            `;
+            }
+        });
+
+        // Enrollment Form Submission
+        const enrollmentForm = document.getElementById('enrollment-form');
+        const successCard = document.getElementById('success-card');
+
+        enrollmentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successCard.classList.remove('hidden');
+        });
+
+        function dismissSuccess() {
+            successCard.classList.add('hidden');
+            enrollmentForm.reset();
+            window.location.href = 'shop.html';
+        }
+
+        // FAQ Accordion Toggle Logic
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+
+            const isHidden = content.classList.contains('hidden');
+
+            // Hide all FAQ contents first for a clean accordion effect
+            document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.material-symbols-outlined').forEach(i => {
+                if (i.innerText === 'expand_less') i.innerText = 'expand_more';
+            });
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.innerText = 'expand_less';
+            } else {
+                content.classList.add('hidden');
+                icon.innerText = 'expand_more';
+            }
+        }
+    </script>
+</body>
+
+</html>

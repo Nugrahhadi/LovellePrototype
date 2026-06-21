@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Join the Lovelle Club | Lovelle Atelier</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#514345",
+                        "background": "#fbf9f7",
+                        "on-background": "#1b1c1b",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "on-primary-fixed": "#330f19",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-secondary-fixed": "#400013",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#23191b",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "on-surface": "#1b1c1b",
+                        "on-primary-fixed-variant": "#663a43",
+                        "surface-container-high": "#e9e8e6",
+                        "primary-container": "#ffc0cb",
+                        "surface-dim": "#dbdad8",
+                        "inverse-primary": "#f4b6c1",
+                        "on-error": "#ffffff",
+                        "surface-container": "#efedec",
+                        "secondary-fixed": "#ffd9dd",
+                        "primary": "#81515a",
+                        "outline": "#837375",
+                        "on-tertiary-container": "#645657",
+                        "surface": "#fbf9f7",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-primary-container": "#7b4b55",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "secondary-container": "#fd8ca0",
+                        "surface-variant": "#e4e2e0",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#30302f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#f2dee0",
+                        "outline-variant": "#d5c2c4",
+                        "primary-fixed": "#ffd9df",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-tint": "#81515a",
+                        "surface-container-low": "#f5f3f1",
+                        "on-secondary-container": "#772237",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#dfccce",
+                        "surface-bright": "#fbf9f7",
+                        "secondary": "#9c3f53",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#695b5d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "gutter": "16px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "price-display": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "title-md": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glow-pink {
+            box-shadow: 0 10px 40px -10px rgba(253, 140, 160, 0.4);
+        }
+
+        .pill-input {
+            border-radius: 9999px;
+            background-color: #FFF5F6;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .pill-input:focus {
+            border-color: #fd8ca0;
+            background-color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(253, 140, 160, 0.1);
+        }
+
+        .gingham-pattern {
+            background-color: #fbf9f7;
+            background-image: linear-gradient(90deg, rgba(255, 192, 203, 0.1) 50%, transparent 50%),
+                linear-gradient(rgba(255, 192, 203, 0.1) 50%, transparent 50%);
+            background-size: 40px 40px;
+        }
+
+        .glass-card {
+            background: rgba(255, 253, 251, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #9c3f53;
+            border-color: #9c3f53;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background font-body-md text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- Main Content Shell -->
+    <main class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+        <!-- Left Column: Registration Form (5 columns equivalent) -->
+        <section
+            class="w-full md:w-[41.66%] bg-background p-gutter md:p-stack-lg flex flex-col relative z-10 gingham-pattern md:overflow-y-auto">
+            <!-- Brand Logo Header -->
+            <header class="mb-stack-lg animate-fade-in cursor-pointer" onclick="window.location.href='index.html'">
+                <h1 class="font-display-lg text-headline-lg-mobile text-primary tracking-tight">Lovelle Atelier</h1>
+            </header>
+
+            <!-- Form Content -->
+            <div class="max-w-md w-full mx-auto md:mx-0 flex-1 flex flex-col justify-center">
+                <div class="mb-stack-md">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Join the Lovelle Club 🎀</h2>
+                    <p class="font-body-lg text-on-surface-variant">Create an account to unlock exclusive micro-luxury
+                        access.</p>
+                </div>
+
+                <form class="space-y-stack-sm flex flex-col" onsubmit="handleRegister(event)">
+                    <div class="space-y-1">
+                        <label class="font-label-md text-on-surface-variant ml-4 block">Nama Lengkap</label>
+                        <input required class="pill-input w-full px-6 py-4 font-body-md focus:ring-0"
+                            placeholder="e.g., Amanda Pratiwi" type="text" id="reg-name" />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-md text-on-surface-variant ml-4 block">Username</label>
+                        <input required class="pill-input w-full px-6 py-4 font-body-md focus:ring-0"
+                            placeholder="e.g., @amanda.prat" type="text" id="reg-username" />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-md text-on-surface-variant ml-4 block">Email Address</label>
+                        <input required class="pill-input w-full px-6 py-4 font-body-md focus:ring-0"
+                            placeholder="name@email.com" type="email" id="reg-email" />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-md text-on-surface-variant ml-4 block">Nomor Telepon</label>
+                        <div class="relative">
+                            <span
+                                class="absolute left-6 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md">+62</span>
+                            <input required class="pill-input w-full pl-16 pr-6 py-4 font-body-md focus:ring-0"
+                                placeholder="812-xxxx-xxxx" type="tel" id="reg-phone" />
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-md text-on-surface-variant ml-4 block">Password</label>
+                        <div class="relative">
+                            <input required class="pill-input w-full px-6 py-4 font-body-md focus:ring-0"
+                                placeholder="Create a secure password" type="password" id="reg-password" />
+                            <button class="absolute right-6 top-1/2 -translate-y-1/2 text-primary hover:text-secondary"
+                                type="button" onclick="togglePasswordVisibility()">
+                                <span class="material-symbols-outlined text-[20px]"
+                                    id="visibility-icon">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Loyalty Agreement -->
+                    <div class="flex items-start gap-3 px-2 py-stack-sm">
+                        <input
+                            class="custom-checkbox mt-1 w-5 h-5 rounded-full border-outline-variant text-primary focus:ring-primary-container transition-all"
+                            id="terms" type="checkbox" />
+                        <label class="font-label-md text-on-surface-variant leading-tight cursor-pointer" for="terms">
+                            I agree to the <span
+                                class="text-secondary font-bold underline decoration-primary-container">Terms of
+                                Service</span> and want to join the Lovelle Club Loyalty Program ✨
+                        </label>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="pt-stack-sm">
+                        <button type="submit"
+                            class="w-full bg-primary text-on-primary font-title-md py-4 rounded-full glow-pink hover:bg-secondary active:scale-[0.98] transition-all duration-200">
+                            Create Account 💖
+                        </button>
+                    </div>
+
+                    <div class="text-center pt-stack-sm">
+                        <p class="font-body-md text-on-surface-variant">
+                            Already have an account?
+                            <a class="text-primary font-bold hover:text-secondary transition-colors ml-1"
+                                href="login.html">Log in</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Mobile Footer Sub-link -->
+            <footer
+                class="mt-stack-lg md:mt-auto pt-stack-md flex justify-center space-x-6 text-on-surface-variant/60 font-label-md">
+                <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms</a>
+                <a class="hover:text-primary transition-colors" href="#">Contact</a>
+            </footer>
+        </section>
+
+        <!-- Right Column: Brand Showcase (7 columns equivalent) -->
+        <section class="hidden md:flex w-[58.34%] relative overflow-hidden group">
+            <!-- Full Height Background Image -->
+            <div
+                class="absolute inset-0 z-0 scale-105 group-hover:scale-100 transition-transform duration-[2000ms] ease-out">
+                <img alt="Coquette aesthetic fashion showcase" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8rgOwjgzWRXz-hxRV743Lyw0b8cRPWnn99mOdp3UPN4pMv5Cwal9l-fw-avEMYVwxMTO6LmgucdjnvMwTDwIDOaWQwWmhyG3OA7O5uEggnEDYRt61EErogHrxD03t1LmQ0DxOxnr-rF6zKy1NNMLX5fdxi6EKB9EMOxL2L66UbLdBRt6rE7qWRjmNlm0hpL5uJw2I3CwwOHP6k4A5MywJOvLiPMeQhkR7irrAGPSpXuiGLFcMfZgLP380iFCAswDtK6rd-_9-TeEK" />
+            </div>
+            <!-- Soft Pink Overlay -->
+            <div class="absolute inset-0 bg-primary-container/20 mix-blend-multiply pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent pointer-events-none"></div>
+            <!-- Floating Typography Container -->
+            <div class="absolute inset-0 flex items-center justify-center p-stack-lg z-10">
+                <div
+                    class="glass-card p-12 rounded-xl text-center max-w-lg border border-white/30 shadow-2xl animate-fade-in-up">
+                    <span class="material-symbols-outlined text-primary text-[48px] mb-4 block animate-pulse">
+                        favorite
+                    </span>
+                    <h3 class="font-display-lg text-headline-lg text-primary mb-4 leading-tight italic">
+                        Wear your elegance, feel beautiful.
+                    </h3>
+                    <div class="w-12 h-0.5 bg-primary/30 mx-auto mb-6"></div>
+                    <p class="font-body-lg text-primary font-medium">
+                        Join our curated community of 50,000+ fashion lovers exploring the art of soft-tactile
+                        minimalism.
+                    </p>
+                </div>
+            </div>
+            <!-- Animated Decorative Elements -->
+            <div class="absolute top-10 right-10 z-20">
+                <div
+                    class="bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full border border-white/50 flex items-center gap-2 animate-bounce">
+                    <span class="material-symbols-outlined text-secondary text-[20px]"
+                        style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    <span class="font-label-md text-primary">New Season Drops Live</span>
+                </div>
+            </div>
+            <!-- Bottom Aesthetic Credit -->
+            <div
+                class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 text-white/90 font-label-md tracking-[0.2em] uppercase">
+                Lovelle Atelier © 2026
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Atmosphere Elements -->
+    <div class="fixed inset-0 pointer-events-none z-50 overflow-hidden" id="floaters">
+        <span class="material-symbols-outlined absolute text-primary/10 text-[64px]"
+            style="top: 10%; left: 5%;">heart_plus</span>
+        <span class="material-symbols-outlined absolute text-secondary/5 text-[120px]"
+            style="bottom: 10%; right: 45%;">potted_plant</span>
+    </div>
+
+    <script>
+        // Password toggle
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('reg-password');
+            const visibilityIcon = document.getElementById('visibility-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                visibilityIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                visibilityIcon.innerText = 'visibility';
+            }
+        }
+
+        // Handle Form Registration
+        function handleRegister(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('reg-name').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const termsChecked = document.getElementById('terms').checked;
+
+            if (!termsChecked) {
+                alert("Please agree to the Terms of Service to join the Lovelle Club.");
+                return;
+            }
+
+            // Save data to mock session
+            localStorage.setItem('lovelle_registered_email', email);
+            localStorage.setItem('lovelle_registered_username', username);
+            localStorage.setItem('lovelle_registered_name', fullName);
+
+            alert(`Welcome ${fullName}! Your Lovelle Club account is created. Redirecting you to login... 🎀`);
+            window.location.href = 'login.html';
+        }
+
+        // floater motion
+        document.addEventListener('mousemove', (e) => {
+            const floaters = document.querySelectorAll('#floaters span');
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+
+            floaters.forEach((f, i) => {
+                const speed = (i + 1) * 0.5;
+                f.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`;
+            });
+        });
+
+        // Entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-fade-in-up');
+            elements.forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) ' + (i * 0.2) + 's';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+
+</html>

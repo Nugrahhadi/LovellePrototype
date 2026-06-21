@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Atelier - Order Tracking</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fd8ca0",
+                        "outline-variant": "#d5c2c4",
+                        "tertiary-container": "#dfccce",
+                        "surface": "#fbf9f7",
+                        "on-tertiary-container": "#645657",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#663a43",
+                        "surface-container": "#efedec",
+                        "on-surface-variant": "#514345",
+                        "surface-variant": "#e4e2e0",
+                        "surface-bright": "#fbf9f7",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#f4b6c1",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffc0cb",
+                        "on-primary-fixed": "#330f19",
+                        "tertiary": "#695b5d",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-secondary-container": "#772237",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "on-primary-container": "#7b4b55",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e4e2e0",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "surface-dim": "#dbdad8",
+                        "inverse-surface": "#30302f",
+                        "inverse-on-surface": "#f2f0ee",
+                        "background": "#fbf9f7",
+                        "secondary": "#9c3f53",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-tertiary-fixed": "#23191b",
+                        "surface-tint": "#81515a",
+                        "on-background": "#1b1c1b",
+                        "outline": "#837375",
+                        "tertiary-fixed": "#f2dee0",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "primary": "#81515a",
+                        "surface-container-high": "#e9e8e6",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-container-low": "#f5f3f1",
+                        "primary-fixed": "#ffd9df",
+                        "on-secondary-fixed": "#400013",
+                        "on-surface": "#1b1c1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Quicksand"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "title-md": ["Quicksand"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+
+        .glow-shadow {
+            box-shadow: 0 20px 40px rgba(129, 81, 90, 0.15);
+        }
+
+        .pink-glow {
+            box-shadow: 0 10px 25px rgba(255, 192, 203, 0.4);
+        }
+
+        .step-line {
+            background-image: linear-gradient(to bottom, theme('colors.primary') 50%, transparent 50%);
+            background-size: 2px 8px;
+            background-repeat: repeat-y;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+        <!-- Mobile Menu Placeholder -->
+        <div class="md:hidden flex-1">
+            <button id="mobile-menu-toggle"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                <span class="material-symbols-outlined" data-icon="menu">menu</span>
+            </button>
+        </div>
+        <!-- Navigation Links (Desktop) -->
+        <div class="hidden md:flex flex-1 items-center gap-stack-md">
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">Shop</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">New In</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="club.html">Lovelle Club</a>
+        </div>
+        <!-- Brand Logo -->
+        <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+            <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                href="index.html">Lovelle Atelier</a>
+        </div>
+        <!-- Trailing Icons -->
+        <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+            <button onclick="window.location.href='chat.html'"
+                class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                <span class="absolute top-1 right-1 flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                </span>
+            </button>
+            <button onclick="window.location.href='favorite.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+            </button>
+            <button onclick="window.location.href='cart.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+            </button>
+            <button onclick="window.location.href='profile.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="person">person</span>
+            </button>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow pt-[76px] pb-stack-lg px-container-margin max-w-7xl mx-auto w-full relative z-10">
+        <!-- Step Indicator -->
+        <div class="flex items-center justify-center gap-4 mb-stack-lg pt-8">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label-md text-label-md">
+                    <span class="material-symbols-outlined text-sm font-bold">check</span>
+                </div>
+                <span class="font-title-md text-title-md text-primary">Shipping done</span>
+            </div>
+            <div class="h-[2px] w-12 bg-primary-fixed"></div>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label-md text-label-md">
+                    <span class="material-symbols-outlined text-sm font-bold">check</span>
+                </div>
+                <span class="font-title-md text-title-md text-primary">Payment done</span>
+            </div>
+            <div class="h-[2px] w-12 bg-primary-fixed"></div>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md pink-glow">
+                    3</div>
+                <span class="font-title-md text-title-md text-primary">Confirmation</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+            <!-- Left Column: Delivery Status Timeline -->
+            <div class="lg:col-span-7 flex flex-col gap-stack-md">
+                <section class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow">
+                    <div
+                        class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-surface-variant pb-6 mb-6">
+                        <div>
+                            <h2 class="font-headline-lg-mobile md:font-headline-lg text-on-background mb-1">Order
+                                Tracking 📦</h2>
+                            <p class="text-sm text-on-surface-variant">Order ID: <strong id="tracking-order-id"
+                                    class="text-primary font-mono select-all">LV-94827-AT</strong></p>
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-container/20 text-primary font-label-md text-label-md rounded-full self-start sm:self-auto">
+                            Estimasi Tiba: Besok 🚚
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="relative pl-10 space-y-8">
+                        <!-- Progress Line background -->
+                        <div class="absolute left-[15px] top-2 bottom-2 w-[2px] bg-surface-container-highest"></div>
+                        <!-- Active line overlay -->
+                        <div class="absolute left-[15px] top-2 h-[80%] w-[2px] bg-primary"></div>
+
+                        <!-- Step 1 (Completed) -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-10 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center z-10 border-4 border-white shadow-sm">
+                                <span class="material-symbols-outlined text-xs font-bold">check</span>
+                            </span>
+                            <div>
+                                <h3 class="font-title-md text-sm text-on-background font-semibold">Pesanan Dibuat</h3>
+                                <p class="text-xs text-on-surface-variant mt-0.5">15 Jun 2026, 02:45</p>
+                                <p class="text-sm text-on-surface-variant mt-1">Order successfully registered in our
+                                    boutique system.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 (Completed) -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-10 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center z-10 border-4 border-white shadow-sm">
+                                <span class="material-symbols-outlined text-xs font-bold">check</span>
+                            </span>
+                            <div>
+                                <h3 class="font-title-md text-sm text-on-background font-semibold">Pembayaran Diterima
+                                </h3>
+                                <p class="text-xs text-on-surface-variant mt-0.5">15 Jun 2026, 02:50</p>
+                                <p class="text-sm text-on-surface-variant mt-1">Secure payment confirmed via Bank
+                                    Transfer.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 (Completed) -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-10 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center z-10 border-4 border-white shadow-sm">
+                                <span class="material-symbols-outlined text-xs font-bold">check</span>
+                            </span>
+                            <div>
+                                <h3 class="font-title-md text-sm text-on-background font-semibold">Dikemas oleh Stylist
+                                    🎀</h3>
+                                <p class="text-xs text-on-surface-variant mt-0.5">15 Jun 2026, 03:00</p>
+                                <p class="text-sm text-on-surface-variant mt-1">Our designers have beautifully packed
+                                    your garments with signature ribbons.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 (Active) -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-10 w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center z-10 border-4 border-white shadow-md animate-pulse">
+                                <span class="material-symbols-outlined text-xs font-bold">local_shipping</span>
+                            </span>
+                            <div>
+                                <h3 class="font-title-md text-sm text-primary font-semibold flex items-center gap-2">
+                                    Dalam Perjalanan Kurir 🛵</h3>
+                                <p class="text-xs text-on-surface-variant mt-0.5">15 Jun 2026, 03:10</p>
+                                <p class="text-sm text-on-surface-variant mt-1">Boutique courier Budi Saputra is on his
+                                    way to your address.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 (Pending) -->
+                        <div class="relative opacity-65">
+                            <span
+                                class="absolute -left-10 w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center z-10 border-4 border-white shadow-sm">
+                                <span class="material-symbols-outlined text-xs">home</span>
+                            </span>
+                            <div>
+                                <h3 class="font-title-md text-sm text-on-background font-semibold">Tiba di Tujuan</h3>
+                                <p class="text-xs text-on-surface-variant mt-0.5">Estimasi Tiba: Besok</p>
+                                <p class="text-sm text-on-surface-variant mt-1">Delivery package completed and verified.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Boutique Courier Card -->
+                <section
+                    class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow flex flex-col sm:flex-row items-center gap-6 border border-primary-container/10">
+                    <div class="w-16 h-16 rounded-full overflow-hidden shrink-0 border-2 border-primary-container">
+                        <img class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmxwVR278yHwijFV7xiev2HfZH0WdkXtSQF1-tXQR53sXLT5QFruBV2hKXS3PTQGqtGXQZgfGlU0ttUYXFAIY-rz2MNURLf82I-xxf9ilDIyhQ8OWQjmD_F_L_Lwt_9Jp184VxR4xORZswJtmg0BAa9NCdF5s6BTdmcTy76a3pcIAj6K9MLAhMPVBbBpBrOekAH_l6qE-RHLAkAiWYQKHSfrkRRJeTi8VfgVfej2G4hLyYzi0KubyuW1OCNkcH6KrXD2b2FoKb1EEO"
+                            alt="Budi Saputra" />
+                    </div>
+                    <div class="flex-1 text-center sm:text-left">
+                        <h3 class="font-title-md text-base text-on-background font-semibold">Budi Saputra (Lovelle
+                            Courier)</h3>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Vespa LX Pink 🛵 | Plat Nomor: B 4321 LAA</p>
+                        <p class="text-sm text-primary font-semibold mt-2">Sedang menuju Kemang Raya</p>
+                    </div>
+                    <button onclick="window.location.href='chat.html'"
+                        class="px-6 py-2.5 bg-primary text-white rounded-full font-label-md text-sm hover:bg-secondary transition-all flex items-center gap-2 btn-press">
+                        <span class="material-symbols-outlined text-sm">chat</span> Tanya Kurir
+                    </button>
+                </section>
+            </div>
+
+            <!-- Right Column: Order Details & Address Summary -->
+            <div class="lg:col-span-5 flex flex-col gap-stack-md">
+                <!-- Order Details -->
+                <div class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow">
+                    <h2
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-stack-md border-b border-surface-variant pb-4">
+                        Rincian Order</h2>
+                    <div class="space-y-4 mb-stack-md">
+                        <!-- Item 1 -->
+                        <div class="flex gap-4 items-start">
+                            <div class="w-16 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0">
+                                <img alt="Ivory Silk Slip Dress" class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ7-E5QYwVCirilRsDXKnIa5jY_pAckR6DAUsdsVTxCRZPhMSFciGqfbamlHqjBmgWzz7bhkg_TFWwLAZeoiW-ClejYvECXOVK-q4RhW8CyUPHORvFtuzBJHRqbYGCKXh0XWZQNUqfpoLQR4dRFqf0oCoJrhaClfsWWIjoepyUX3c_j36E11yy6R2YcY4ErqSFl9g25VAN4__sHh19l-p9qhSGLckPija67OLX7Ymu9VEqcQ-ZHjGiHr3AmS2D7t0zjGGidoTLSTSj" />
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-title-md text-on-background text-sm font-semibold">Silk Slip Dress</h4>
+                                <p class="text-xs text-on-surface-variant">Size: S | Qty: 1</p>
+                                <p class="font-price-display text-primary text-base mt-1">Rp 850.000</p>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="flex gap-4 items-start">
+                            <div class="w-16 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0">
+                                <img alt="Dusty Rose Lace Top" class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLUbO98IDNCiDdZe9o1x2KvXatnTSjzF-SGbLnzNRd0QqWECI0fADtAahvrSHgKVblBcr2iFXihde0uPA8KPyXJOYNyd-Vzp5u74cqHsf2P4PfyhdWovsfqVbh5zozaHeBPnTCPV7dDC7hksv2y2Dp1qSx_M2orqpCj9deqgluN3oNyQoXDK-nGbbn__qSLkKAFAoSr7ia4wJXuu3Pa62ZqV9cZxvA8dp_xoryoWIMoEdDIywPeHlgXT9JxYCApqWeh18jjdjDJOQQ" />
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-title-md text-on-background text-sm font-semibold">Dusty Rose Lace Top
+                                </h4>
+                                <p class="text-xs text-on-surface-variant">Size: M | Qty: 1</p>
+                                <p class="font-price-display text-primary text-base mt-1">Rp 450.000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="border-t border-surface-variant pt-4 space-y-2">
+                        <div class="flex justify-between text-xs text-on-surface-variant">
+                            <span>Subtotal</span>
+                            <span>Rp 1.300.000</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-on-surface-variant">
+                            <span>Shipping</span>
+                            <span id="summary-shipping">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-on-surface-variant">
+                            <span>Tax (11%)</span>
+                            <span>Rp 143.000</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-surface-variant mt-4">
+                            <span class="font-title-md text-sm text-on-background font-semibold">Total Terbayar</span>
+                            <span id="summary-grandtotal" class="font-price-display text-secondary text-xl">Rp
+                                1.458.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Address -->
+                <div class="bg-surface-container-lowest rounded-DEFAULT p-stack-md glow-shadow">
+                    <h3 class="font-title-md text-base text-on-background mb-4 font-semibold">Alamat Pengiriman</h3>
+                    <h4 class="font-title-md text-sm text-on-background font-semibold">Amanda Pratiwi</h4>
+                    <p class="text-xs text-on-surface-variant mt-1">+62 812-3456-7890</p>
+                    <p class="text-xs text-on-surface-variant mt-2 leading-relaxed">
+                        Jalan Kemang Raya No. 12, Mampang Prapatan, Jakarta Selatan, DKI Jakarta, 12730
+                    </p>
+                </div>
+
+                <!-- Dashboard Shortcuts -->
+                <div class="flex flex-col gap-3">
+                    <button onclick="window.location.href='shop.html'"
+                        class="w-full py-3.5 bg-primary text-white rounded-full font-title-md hover:scale-[1.02] active:scale-95 transition-all text-center font-semibold text-sm">
+                        Lanjut Belanja 🌸
+                    </button>
+                    <button onclick="window.location.href='index.html'"
+                        class="w-full py-3.5 border border-outline-variant text-on-surface-variant rounded-full font-title-md hover:bg-surface-container-low transition-all text-center text-sm">
+                        Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // Setup details based on selection
+            const shippingCost = parseInt(localStorage.getItem('lovelle_checkout_shipping_cost') || '15000');
+            const shippingMethod = localStorage.getItem('lovelle_checkout_shipping_method') || 'Reguler (J&T)';
+
+            document.getElementById('summary-shipping').innerText = `Rp ${shippingCost.toLocaleString('id-ID')}`;
+            const grandTotal = 1300000 + shippingCost + 143000;
+            document.getElementById('summary-grandtotal').innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+
+            // Pick dynamic or preset tracking order id
+            let trackId = localStorage.getItem('lovelle_checkout_track_id');
+            if (!trackId) {
+                trackId = 'LV-' + Math.floor(10000 + Math.random() * 90000) + '-AT';
+                localStorage.setItem('lovelle_checkout_track_id', trackId);
+            }
+            document.getElementById('tracking-order-id').innerText = trackId;
+        });
+    </script>
+</body>
+
+</html>

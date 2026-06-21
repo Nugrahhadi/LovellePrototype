@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Atelier - Your Shopping Bag</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e4e2e0",
+                        "surface-container": "#efedec",
+                        "tertiary": "#695b5d",
+                        "surface-bright": "#fbf9f7",
+                        "primary-fixed": "#ffd9df",
+                        "primary": "#81515a",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-tint": "#81515a",
+                        "surface-container-low": "#f5f3f1",
+                        "secondary-container": "#fd8ca0",
+                        "on-surface-variant": "#514345",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e0",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7b4b55",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#ffc0cb",
+                        "on-secondary-container": "#772237",
+                        "secondary-fixed": "#ffd9dd",
+                        "outline-variant": "#d5c2c4",
+                        "outline": "#837375",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e9e8e6",
+                        "tertiary-fixed": "#f2dee0",
+                        "on-primary-fixed-variant": "#663a43",
+                        "tertiary-container": "#dfccce",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#23191b",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#330f19",
+                        "background": "#fbf9f7",
+                        "inverse-primary": "#f4b6c1",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1b1c1b",
+                        "surface-dim": "#dbdad8",
+                        "on-tertiary-container": "#645657",
+                        "surface": "#fbf9f7",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "on-secondary-fixed": "#400013",
+                        "secondary": "#9c3f53",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "inverse-surface": "#30302f",
+                        "inverse-on-surface": "#f2f0ee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "title-md": ["Quicksand"],
+                        "display-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-shadow {
+            box-shadow: 0 20px 40px -15px rgba(129, 81, 90, 0.15);
+        }
+
+        .btn-glow {
+            box-shadow: 0 10px 25px -5px rgba(255, 192, 203, 0.4);
+        }
+
+        .glass-panel {
+            background: rgba(255, 253, 251, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col pt-24 font-body-md">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+            <!-- Mobile Menu Placeholder -->
+            <div class="md:hidden flex-1">
+                <button id="mobile-menu-toggle"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-1 items-center gap-stack-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">Shop</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">New In</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="club.html">Lovelle Club</a>
+            </div>
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+                <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                    href="index.html">Lovelle Atelier</a>
+            </div>
+            <!-- Trailing Icons -->
+            <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+                <button onclick="window.location.href='chat.html'"
+                    class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="absolute top-1 right-1 flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                </button>
+                <button onclick="window.location.href='favorite.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                </button>
+                <button onclick="window.location.href='cart.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </button>
+                <button onclick="window.location.href='profile.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-container-margin py-stack-lg md:px-[80px] relative">
+
+        <!-- Header -->
+        <div class="text-center mb-stack-lg">
+            <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-4">Your Shopping Bag
+            </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Review your selections before you sparkle.</p>
+        </div>
+
+        <!-- Layout Grid -->
+        <div id="cart-container" class="flex flex-col lg:flex-row gap-stack-lg items-start hidden">
+            <!-- Left Column: Items List -->
+            <div id="cart-items" class="w-full lg:w-7/12 flex flex-col gap-stack-md">
+                <!-- Items populated dynamically by JS -->
+            </div>
+
+            <!-- Right Column: Order Summary (5 columns wide on desktop) -->
+            <div
+                class="w-full lg:w-5/12 bg-surface-container-low rounded-3xl p-6 glow-shadow border border-surface-variant/30">
+                <h2 class="font-title-md text-title-md text-primary mb-6 border-b border-outline-variant/30 pb-4">Order
+                    Summary</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between font-body-md text-on-surface-variant">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">Rp 0</span>
+                    </div>
+                    <div id="summary-discount-row" class="flex justify-between font-body-md text-secondary hidden">
+                        <span>Club Discount (15%)</span>
+                        <span id="summary-discount">-Rp 0</span>
+                    </div>
+                    <div class="flex justify-between font-body-md text-on-surface-variant">
+                        <span>Shipping</span>
+                        <span id="summary-shipping">Free</span>
+                    </div>
+                    <div
+                        class="flex justify-between font-body-md text-on-surface-variant pb-4 border-b border-outline-variant/30">
+                        <span>Estimated Tax</span>
+                        <span id="summary-tax">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between font-price-display text-price-display text-primary pt-2">
+                        <span>Total</span>
+                        <span id="summary-total">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Promo Code Form -->
+                <div class="mt-8 pt-6 border-t border-outline-variant/30">
+                    <label class="block font-label-md text-xs text-on-surface-variant mb-2" for="promo-input">Promo
+                        Code</label>
+                    <div class="flex gap-2">
+                        <input id="promo-input"
+                            class="flex-1 bg-white border border-outline-variant rounded-full px-4 py-2 text-sm focus:outline-none focus:border-primary font-body-md"
+                            placeholder="Enter coupon code..." type="text" />
+                        <button onclick="applyPromoCode()"
+                            class="bg-primary text-on-primary font-label-md text-sm px-6 py-2 rounded-full hover:bg-primary/95 transition-colors">Apply</button>
+                    </div>
+                    <p id="promo-message" class="text-xs mt-2 font-body-md hidden"></p>
+                </div>
+
+                <!-- Checkout Button -->
+                <button onclick="triggerCheckout()"
+                    class="w-full mt-8 py-4 rounded-full bg-secondary text-white font-bold text-lg btn-glow hover:bg-secondary/90 transition-all active:scale-[0.98]">
+                    Checkout Securely
+                </button>
+                <div class="flex justify-center items-center gap-2 mt-4 text-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[16px]">lock</span>
+                    <span>Payments are encrypted & secure</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-cart" class="hidden flex-col items-center justify-center py-32 text-center max-w-md mx-auto">
+            <div
+                class="w-24 h-24 mb-6 rounded-full bg-primary-container/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[48px]">shopping_bag</span>
+            </div>
+            <h2
+                class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">
+                Your bag is empty...</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Ready to fill your closet with elegance?
+                🎀</p>
+            <a class="px-8 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-[0_15px_30px_-10px_rgba(129,81,90,0.4)] active:scale-95 transition-transform duration-200 inline-block"
+                href="shop.html">
+                Explore the Shop
+            </a>
+        </div>
+
+        <!-- Checkout Success Overlay -->
+        <div id="checkout-success"
+            class="hidden fixed inset-0 bg-white/98 z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+            <span class="material-symbols-outlined text-[72px] text-primary mb-4">auto_awesome</span>
+            <h2 class="font-display-lg text-[36px] text-primary mb-4">Order Placed with Love! 🎀</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-6">Thank you for shopping at Lovelle
+                Atelier. Your dream pieces are being prepared by our stylists.</p>
+
+            <div
+                class="bg-surface-container-low border border-primary-container/30 p-6 rounded-2xl max-w-md w-full mb-8">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-on-surface-variant font-label-md">Tracking Number:</span>
+                    <strong id="tracking-num" class="text-primary font-bold select-all">LV-94827-AT</strong>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-on-surface-variant font-label-md">Delivery Estimate:</span>
+                    <strong class="text-on-surface font-semibold">2 - 3 Business Days</strong>
+                </div>
+            </div>
+
+            <button onclick="dismissCheckout()"
+                class="bg-primary text-on-primary font-label-md text-sm px-8 py-3 rounded-full shadow-md hover:bg-primary/95 transition-colors active:scale-95">
+                Continue Shopping
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div
+                class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Seed default items if cart is empty in localStorage
+        const defaultCart = [
+            {
+                name: "Silk Ribbon Camisole",
+                price: 420000,
+                size: "S",
+                quantity: 1,
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDIRq6T04aZEq4C3TpFcL62Xk-ShDbEpg_iQY1kJSHSZ4nnsWvjV_i8UWoQXhUYzgjIwcuyth36TLT4EUNFRKnL7mI5ozMxsAsN8CM3aPiHhtMG0_TbHa__W4Ha9gWaJCOfjP4TvrQY7tFI2hlR_mHRI9vwAEBXnnLOzi5QrZwFtcRue6xc93pZFWVw-bxmibkllPaAU9fRWxRGGI9X04DFsvR8z8K1KSqu9cGKcIqG5k0OqYPSJOEUHKrxbj6UDi7RZeiy0xwSpbAR"
+            },
+            {
+                name: "Cloud Ruffle Skirt",
+                price: 435000,
+                size: "M",
+                quantity: 1,
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBjkvW7p_amgWWgMV_V_Q0PP86ZUmdg7-jM_V3QtLWl45pghx8GsX2pX9hAjCjoUVE8wae6BWjgvMtWvyUYLqsZxWqbirXtugIqAj8pooHJHNK_6tf6n6uHZ2f99NfM_V_gPJZwoOGwrx4r4iwuwWef2zVoDNnMtGNVfN68_RMfpypeonaQE_2eZCluDyTkxK3b_u-4rgH40SXLHYKkulhZITO5OIQqTRn6Ahpuwyj1OxN6_AJG5yEV5RNGotkVUb64qvqRvoKU_w-F"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('lovelle_cart'));
+        if (!cart || cart.length === 0) {
+            cart = defaultCart;
+            localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+        }
+
+        let isPromoApplied = false;
+        const promoRate = 0.15; // 15% discount
+
+        function renderCart() {
+            const cartContainer = document.getElementById('cart-container');
+            const emptyCart = document.getElementById('empty-cart');
+            const itemsList = document.getElementById('cart-items');
+            const bagCount = document.getElementById('bag-count');
+
+            if (!cart || cart.length === 0) {
+                cartContainer.classList.add('hidden');
+                emptyCart.classList.remove('hidden');
+                emptyCart.classList.add('flex');
+                bagCount.innerText = '0';
+                return;
+            }
+
+            cartContainer.classList.remove('hidden');
+            emptyCart.classList.add('hidden');
+
+            itemsList.innerHTML = '';
+            let totalItems = 0;
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                totalItems += item.quantity;
+                subtotal += item.price * item.quantity;
+
+                itemsList.innerHTML += `
+                <div class="bg-surface-container-lowest rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 glow-shadow hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-32 h-40 rounded-xl overflow-hidden bg-surface-container-low flex-shrink-0">
+                        <img alt="${item.name}" class="w-full h-full object-cover" src="${item.image}"/>
+                    </div>
+                    <div class="flex-1 w-full flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h3 class="font-title-md text-lg text-primary">${item.name}</h3>
+                            <p class="text-sm text-on-surface-variant mt-1">Size: <strong class="text-on-surface">${item.size}</strong></p>
+                            <p class="font-price-display text-base text-secondary mt-2">Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <!-- Quantity adjustment -->
+                            <div class="flex items-center border border-outline-variant rounded-full bg-surface-container-low px-2 py-1">
+                                <button onclick="changeQty(${index}, -1)" class="w-8 h-8 flex items-center justify-center text-primary font-bold hover:bg-white rounded-full transition-colors">-</button>
+                                <span class="w-8 text-center text-sm font-semibold">${item.quantity}</span>
+                                <button onclick="changeQty(${index}, 1)" class="w-8 h-8 flex items-center justify-center text-primary font-bold hover:bg-white rounded-full transition-colors">+</button>
+                            </div>
+                            <!-- Delete button -->
+                            <button onclick="removeItem(${index})" class="text-outline hover:text-red-600 transition-colors p-2">
+                                <span class="material-symbols-outlined text-[24px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+
+            bagCount.innerText = totalItems.toString();
+
+            // Calculate and render totals
+            document.getElementById('summary-subtotal').innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+
+            let discount = 0;
+            const discountRow = document.getElementById('summary-discount-row');
+            if (isPromoApplied) {
+                discount = subtotal * promoRate;
+                discountRow.classList.remove('hidden');
+                document.getElementById('summary-discount').innerText = `-Rp ${discount.toLocaleString('id-ID')}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const discountedSubtotal = subtotal - discount;
+            const shipping = 0; // Free shipping
+            const tax = discountedSubtotal * 0.05; // 5% mock tax
+            const total = discountedSubtotal + shipping + tax;
+
+            document.getElementById('summary-shipping').innerText = 'Free';
+            document.getElementById('summary-tax').innerText = `Rp ${tax.toLocaleString('id-ID')}`;
+            document.getElementById('summary-total').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function changeQty(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeItem(index);
+            } else {
+                localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        function removeItem(index) {
+            const removedName = cart[index].name;
+            cart.splice(index, 1);
+            localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+            renderCart();
+            alert(`Removed ${removedName} from Shopping Bag 🛍️`);
+        }
+
+        function applyPromoCode() {
+            const codeInput = document.getElementById('promo-input');
+            const message = document.getElementById('promo-message');
+            const code = codeInput.value.trim().toUpperCase();
+
+            if (code === 'LOVELLECLUB15') {
+                isPromoApplied = true;
+                message.classList.remove('hidden', 'text-red-600');
+                message.classList.add('text-green-600');
+                message.innerText = 'Promo applied: 15% off first order discount activated! 🎀';
+                renderCart();
+            } else {
+                message.classList.remove('hidden', 'text-green-600');
+                message.classList.add('text-red-600');
+                message.innerText = 'Invalid coupon code. Try LOVELLECLUB15.';
+            }
+        }
+
+        function triggerCheckout() {
+            window.location.href = 'checkout.html';
+        }
+
+        function dismissCheckout() {
+            // Clear cart
+            cart = [];
+            localStorage.setItem('lovelle_cart', JSON.stringify(cart));
+            isPromoApplied = false;
+            document.getElementById('promo-input').value = '';
+            document.getElementById('promo-message').classList.add('hidden');
+            document.getElementById('checkout-success').classList.add('hidden');
+            renderCart();
+            window.location.href = 'shop.html';
+        }
+
+        // Initial render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+    </script>
+</body>
+
+</html>

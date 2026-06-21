@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Atelier | Saved Addresses</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#514345",
+                        "on-primary-fixed": "#330f19",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#772237",
+                        "tertiary-fixed": "#f2dee0",
+                        "surface-bright": "#fbf9f7",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-container-highest": "#e4e2e0",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "on-surface": "#1b1c1b",
+                        "primary": "#81515a",
+                        "primary-fixed": "#ffd9df",
+                        "surface-container-high": "#e9e8e6",
+                        "on-tertiary-fixed": "#23191b",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1c1b",
+                        "secondary": "#9c3f53",
+                        "primary-container": "#ffc0cb",
+                        "on-secondary-fixed": "#400013",
+                        "surface-variant": "#e4e2e0",
+                        "tertiary": "#695b5d",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#f4b6c1",
+                        "background": "#fbf9f7",
+                        "surface-tint": "#81515a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fbf9f7",
+                        "on-tertiary-container": "#645657",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dbdad8",
+                        "tertiary-container": "#dfccce",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#efedec",
+                        "secondary-container": "#fd8ca0",
+                        "on-primary-fixed-variant": "#663a43",
+                        "on-primary-container": "#7b4b55",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "secondary-fixed": "#ffd9dd",
+                        "surface-container-low": "#f5f3f1",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "inverse-surface": "#30302f",
+                        "outline-variant": "#d5c2c4",
+                        "outline": "#837375"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "container-margin": "20px",
+                        "stack-lg": "48px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "price-display": ["Be Vietnam Pro"],
+                        "headline-lg": ["Quicksand"],
+                        "display-lg": ["Quicksand"],
+                        "title-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glow-pink {
+            box-shadow: 0 20px 40px -15px rgba(253, 140, 160, 0.15);
+        }
+
+        .gingham-bg {
+            background-color: #ffffff;
+            background-image: linear-gradient(90deg, rgba(255, 192, 203, 0.1) 50%, transparent 50%),
+                linear-gradient(rgba(255, 192, 203, 0.1) 50%, transparent 50%);
+            background-size: 20px 20px;
+        }
+
+        .pill-input {
+            background-color: #FFF5F6;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.30s ease;
+            outline: none;
+        }
+
+        .pill-input:focus {
+            border-color: #ffd9df;
+            box-shadow: 0 0 0 4px rgba(255, 192, 203, 0.2);
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FFFDFB] text-on-surface font-body-md selection:bg-primary-container/30">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+        <!-- Mobile Menu Placeholder -->
+        <div class="md:hidden flex-1">
+            <button id="mobile-menu-toggle"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                <span class="material-symbols-outlined" data-icon="menu">menu</span>
+            </button>
+        </div>
+        <!-- Navigation Links (Desktop) -->
+        <div class="hidden md:flex flex-1 items-center gap-stack-md">
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">Shop</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">New In</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="club.html">Lovelle Club</a>
+        </div>
+        <!-- Brand Logo -->
+        <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+            <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                href="index.html">Lovelle Atelier</a>
+        </div>
+        <!-- Trailing Icons -->
+        <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+            <button onclick="window.location.href='chat.html'"
+                class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                <span class="absolute top-1 right-1 flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                </span>
+            </button>
+            <button onclick="window.location.href='favorite.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+            </button>
+            <button onclick="window.location.href='cart.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+            </button>
+            <button onclick="window.location.href='profile.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="person">person</span>
+            </button>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <!-- Main Content Canvas -->
+    <main class="pt-[76px] pb-24 px-gutter max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-stack-lg">
+            <!-- Left Column: Sidebar -->
+            <aside class="md:col-span-4 space-y-stack-md">
+                <!-- Profile Card -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-8 glow-pink border border-primary-container/10 text-center flex flex-col items-center">
+                    <div
+                        class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary-container to-secondary-container mb-6">
+                        <img alt="Amanda Pratiwi"
+                            class="w-full h-full rounded-full object-cover border-4 border-surface"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmxwVR278yHwijFV7xiev2HfZH0WdkXtSQF1-tXQR53sXLT5QFruBV2hKXS3PTQGqtGXQZgfGlU0ttUYXFAIY-rz2MNURLf82I-xxf9ilDIyhQ8OWQjmD_F_L_Lwt_9Jp184VxR4xORZswJtmg0BAa9NCdF5s6BTdmcTy76a3pcIAj6K9MLAhMPVBbBpBrOekAH_l6qE-RHLAkAiWYQKHSfrkRRJeTi8VfgVfej2G4hLyYzi0KubyuW1OCNkcH6KrXD2b2FoKb1EEO" />
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Amanda Pratiwi</h2>
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-container/20 text-primary font-label-md text-label-md rounded-full">
+                        Lovelle Club Gold Member 🎀
+                    </span>
+                </div>
+                <!-- Navigation Menu -->
+                <nav
+                    class="bg-surface-container-lowest rounded-xl p-4 glow-pink border border-primary-container/10 overflow-hidden">
+                    <ul class="space-y-2">
+                        <li>
+                            <a class="flex items-center gap-4 px-6 py-4 rounded-full text-on-surface-variant hover:bg-primary-container/10 transition-all group"
+                                href="profile.html">
+                                <span class="material-symbols-outlined">person</span>
+                                <span class="font-title-md">Personal Info</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="flex items-center gap-4 px-6 py-4 rounded-full bg-primary text-white font-bold transition-all"
+                                href="address.html">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">location_on</span>
+                                <span class="font-title-md">Saved Addresses</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="flex items-center gap-4 px-6 py-4 rounded-full text-on-surface-variant hover:bg-primary-container/10 transition-all group"
+                                href="tracking.html">
+                                <span class="material-symbols-outlined group-hover:text-primary">local_shipping</span>
+                                <span class="font-title-md">Order Tracking</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="flex items-center gap-4 px-6 py-4 rounded-full text-on-surface-variant hover:bg-primary-container/10 transition-all group"
+                                href="favorite.html">
+                                <span class="material-symbols-outlined group-hover:text-primary">favorite</span>
+                                <span class="font-title-md">My Favorites</span>
+                            </a>
+                        </li>
+                        <li class="pt-4 mt-4 border-t border-surface-variant">
+                            <a class="flex items-center gap-4 px-6 py-4 rounded-full text-error hover:bg-error-container/20 transition-all group"
+                                href="#"
+                                onclick="event.preventDefault(); alert('Logging out from your Lovelle Atelier account...'); window.location.href='index.html';">
+                                <span class="material-symbols-outlined">logout</span>
+                                <span class="font-title-md">Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Right Column: Saved Addresses Management -->
+            <section class="md:col-span-8 space-y-stack-md relative">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Saved Addresses ––</h1>
+                        <p class="text-on-surface-variant max-w-lg font-body-md">Manage your shipping locations for
+                            seamless checkout experiences.</p>
+                    </div>
+                    <button onclick="openAddressForm()"
+                        class="bg-primary text-white px-6 py-3 rounded-full font-label-md hover:scale-[1.02] active:scale-95 transition-all glow-pink font-semibold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm font-bold">add</span> Add New Address
+                    </button>
+                </div>
+
+                <!-- Address Cards Grid -->
+                <div id="address-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Address 1 (Default) -->
+                    <div data-id="addr-1"
+                        class="address-card bg-surface-container-lowest p-6 rounded-2xl glow-pink border border-primary-container/10 flex flex-col justify-between h-fit hover:shadow-md transition-shadow relative">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-title-md text-base text-primary font-semibold">Home 🏡</span>
+                                <span
+                                    class="default-badge text-[10px] font-label-md text-secondary bg-primary-container/30 px-2 py-0.5 rounded-full">DEFAULT</span>
+                            </div>
+                            <h4 class="font-title-md text-sm text-on-surface font-semibold">Amanda Pratiwi</h4>
+                            <p class="text-xs text-on-surface-variant mt-1 font-body-md">+62 812-3456-7890</p>
+                            <p class="text-xs text-on-surface-variant mt-3 leading-relaxed font-body-md">Jalan Kemang
+                                Raya No. 12, Mampang Prapatan, Jakarta Selatan, DKI Jakarta, 12730</p>
+                        </div>
+                        <div
+                            class="flex items-center gap-4 mt-6 border-t border-outline-variant/20 pt-4 text-xs font-label-md">
+                            <button onclick="alert('Editing address profiles... 📝')"
+                                class="text-primary hover:underline font-bold">Edit</button>
+                            <button onclick="deleteAddress('addr-1')"
+                                class="text-red-500 hover:underline">Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Address 2 -->
+                    <div data-id="addr-2"
+                        class="address-card bg-surface-container-lowest p-6 rounded-2xl glow-pink border border-primary-container/10 flex flex-col justify-between h-fit hover:shadow-md transition-shadow relative">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-title-md text-base text-primary font-semibold">Office 🏢</span>
+                                <button onclick="setDefaultAddress('addr-2')"
+                                    class="set-default-btn text-[10px] font-label-md text-on-surface-variant hover:text-primary transition-colors border border-outline-variant/40 px-2 py-0.5 rounded-full">SET
+                                    AS DEFAULT</button>
+                            </div>
+                            <h4 class="font-title-md text-sm text-on-surface font-semibold">Amanda Pratiwi</h4>
+                            <p class="text-xs text-on-surface-variant mt-1 font-body-md">+62 812-3456-7890</p>
+                            <p class="text-xs text-on-surface-variant mt-3 leading-relaxed font-body-md">SCBD Lot 18,
+                                Tower B Lantai 5, Kebayoran Baru, Jakarta Selatan, DKI Jakarta, 12190</p>
+                        </div>
+                        <div
+                            class="flex items-center gap-4 mt-6 border-t border-outline-variant/20 pt-4 text-xs font-label-md">
+                            <button onclick="alert('Editing address profiles... 📝')"
+                                class="text-primary hover:underline font-bold">Edit</button>
+                            <button onclick="deleteAddress('addr-2')"
+                                class="text-red-500 hover:underline">Delete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-addresses"
+                    class="hidden flex-col items-center justify-center py-20 text-center max-w-sm mx-auto bg-surface-container-lowest rounded-2xl border border-primary-container/10 p-6 glow-pink">
+                    <span class="material-symbols-outlined text-[48px] text-primary mb-2">location_off</span>
+                    <h3 class="font-title-md text-title-md text-primary">No addresses saved</h3>
+                    <p class="text-xs text-on-surface-variant mt-1 mb-4">Please add a shipping address to shop and
+                        checkout easily.</p>
+                    <button onclick="openAddressForm()"
+                        class="bg-primary text-white text-xs px-4 py-2 rounded-full font-semibold">Add Address</button>
+                </div>
+
+                <!-- Add Address Overlay Form -->
+                <div id="add-address-modal"
+                    class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex items-center justify-center p-6">
+                    <div
+                        class="bg-white rounded-3xl p-8 max-w-md w-full border border-primary-container/20 shadow-2xl relative animate-fade-in">
+                        <button onclick="closeAddressForm()"
+                            class="absolute top-4 right-4 text-outline hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                        <h3 class="font-display-lg text-[22px] text-primary mb-6">Add New Shipping Address 🏡</h3>
+
+                        <form id="address-form" onsubmit="saveNewAddress(event)" class="space-y-4 text-xs">
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-md text-on-surface-variant ml-2">Label (e.g. Home, Office,
+                                    Apartement)</label>
+                                <input id="form-label" required class="pill-input" type="text" placeholder="Home" />
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-md text-on-surface-variant ml-2">Nama Penerima</label>
+                                <input id="form-recipient" required class="pill-input" type="text"
+                                    value="Amanda Pratiwi" />
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-md text-on-surface-variant ml-2">Nomor Telepon</label>
+                                <input id="form-phone" required class="pill-input" type="tel"
+                                    value="+62 812-3456-7890" />
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-md text-on-surface-variant ml-2">Alamat Lengkap</label>
+                                <textarea id="form-address" required
+                                    class="bg-[#FFF5F6] border border-transparent focus:border-primary-container focus:ring-4 focus:ring-primary-container/20 rounded-xl px-4 py-2 transition-all duration-300 outline-none text-sm h-20 placeholder:text-[#d5c2c4]"
+                                    placeholder="Jalan, RT/RW, Kecamatan..."></textarea>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-md text-on-surface-variant ml-2">Kode Pos</label>
+                                <input id="form-zip" required class="pill-input" type="text" placeholder="12730" />
+                            </div>
+                            <div class="pt-4 flex gap-3">
+                                <button type="submit"
+                                    class="flex-1 bg-primary text-white py-3 rounded-full font-bold hover:bg-secondary transition-colors">Save
+                                    Address</button>
+                                <button type="button" onclick="closeAddressForm()"
+                                    class="flex-1 bg-surface-container-high text-on-surface-variant py-3 rounded-full hover:bg-surface-variant transition-colors">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Address list tracking
+        let addressesCount = 2;
+
+        function openAddressForm() {
+            document.getElementById('add-address-modal').classList.remove('hidden');
+        }
+
+        function closeAddressForm() {
+            document.getElementById('add-address-modal').classList.add('hidden');
+            document.getElementById('address-form').reset();
+        }
+
+        function deleteAddress(id) {
+            const card = document.querySelector(`[data-id="${id}"]`);
+            if (card) {
+                const isDefault = card.querySelector('.default-badge') !== null;
+                card.remove();
+                addressesCount--;
+
+                if (addressesCount === 0) {
+                    document.getElementById('address-grid').classList.add('hidden');
+                    document.getElementById('empty-addresses').classList.remove('hidden');
+                    document.getElementById('empty-addresses').classList.add('flex');
+                } else if (isDefault) {
+                    // Set the next available address as default
+                    const nextCard = document.querySelector('.address-card');
+                    if (nextCard) {
+                        setDefaultAddress(nextCard.getAttribute('data-id'));
+                    }
+                }
+                alert("Address deleted successfully!");
+            }
+        }
+
+        function setDefaultAddress(id) {
+            // Remove default tag and show Set as Default buttons
+            document.querySelectorAll('.address-card').forEach(card => {
+                const badge = card.querySelector('.default-badge');
+                if (badge) badge.remove();
+
+                const headerContainer = card.querySelector('.flex.justify-between.items-center');
+                const setBtn = headerContainer.querySelector('.set-default-btn');
+                if (!setBtn) {
+                    const btnHtml = `<button onclick="setDefaultAddress('${card.getAttribute('data-id')}')" class="set-default-btn text-[10px] font-label-md text-on-surface-variant hover:text-primary transition-colors border border-outline-variant/40 px-2 py-0.5 rounded-full">SET AS DEFAULT</button>`;
+                    headerContainer.insertAdjacentHTML('beforeend', btnHtml);
+                }
+            });
+
+            // Set target card as default
+            const targetCard = document.querySelector(`[data-id="${id}"]`);
+            if (targetCard) {
+                const headerContainer = targetCard.querySelector('.flex.justify-between.items-center');
+
+                // Remove button
+                const setBtn = headerContainer.querySelector('.set-default-btn');
+                if (setBtn) setBtn.remove();
+
+                // Add Default Badge
+                const badgeHtml = `<span class="default-badge text-[10px] font-label-md text-secondary bg-primary-container/30 px-2 py-0.5 rounded-full">DEFAULT</span>`;
+                headerContainer.insertAdjacentHTML('beforeend', badgeHtml);
+            }
+        }
+
+        function saveNewAddress(e) {
+            e.preventDefault();
+
+            const label = document.getElementById('form-label').value.trim();
+            const recipient = document.getElementById('form-recipient').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const address = document.getElementById('form-address').value.trim();
+            const zip = document.getElementById('form-zip').value.trim();
+
+            const uniqueId = 'addr-' + Date.now();
+
+            const newCardHtml = `
+            <div data-id="${uniqueId}" class="address-card bg-surface-container-lowest p-6 rounded-2xl glow-pink border border-primary-container/10 flex flex-col justify-between h-fit hover:shadow-md transition-shadow relative animate-fade-in">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-title-md text-base text-primary font-semibold">${label}</span>
+                        <button onclick="setDefaultAddress('${uniqueId}')" class="set-default-btn text-[10px] font-label-md text-on-surface-variant hover:text-primary transition-colors border border-outline-variant/40 px-2 py-0.5 rounded-full">SET AS DEFAULT</button>
+                    </div>
+                    <h4 class="font-title-md text-sm text-on-surface font-semibold">${recipient}</h4>
+                    <p class="text-xs text-on-surface-variant mt-1 font-body-md">${phone}</p>
+                    <p class="text-xs text-on-surface-variant mt-3 leading-relaxed font-body-md">${address}, ${zip}</p>
+                </div>
+                <div class="flex items-center gap-4 mt-6 border-t border-outline-variant/20 pt-4 text-xs font-label-md">
+                    <button onclick="alert('Editing address profiles... 📝')" class="text-primary hover:underline font-bold">Edit</button>
+                    <button onclick="deleteAddress('${uniqueId}')" class="text-red-500 hover:underline">Delete</button>
+                </div>
+            </div>
+        `;
+
+            const grid = document.getElementById('address-grid');
+            grid.insertAdjacentHTML('beforeend', newCardHtml);
+
+            addressesCount++;
+
+            // Hide empty state if showing
+            document.getElementById('empty-addresses').classList.add('hidden');
+            document.getElementById('empty-addresses').classList.remove('flex');
+            grid.classList.remove('hidden');
+
+            closeAddressForm();
+            alert("New address added successfully! 🎀");
+        }
+    </script>
+</body>
+
+</html>

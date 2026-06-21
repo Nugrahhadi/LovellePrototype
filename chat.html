@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lovelle Atelier - User Room Chat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e9e8e6",
+                        "surface-tint": "#81515a",
+                        "on-surface-variant": "#514345",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "surface-dim": "#dbdad8",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "surface-variant": "#e4e2e0",
+                        "on-surface": "#1b1c1b",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "primary": "#81515a",
+                        "secondary": "#9c3f53",
+                        "tertiary-container": "#dfccce",
+                        "secondary-fixed": "#ffd9dd",
+                        "surface-container-low": "#f5f3f1",
+                        "surface-bright": "#fbf9f7",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "on-tertiary-container": "#645657",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "outline-variant": "#d5c2c4",
+                        "surface-container": "#efedec",
+                        "outline": "#837375",
+                        "on-tertiary-fixed": "#23191b",
+                        "inverse-primary": "#f4b6c1",
+                        "primary-container": "#ffc0cb",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f7",
+                        "on-secondary-fixed-variant": "#7e273c",
+                        "on-secondary-fixed": "#400013",
+                        "inverse-surface": "#30302f",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#695b5d",
+                        "on-primary-fixed-variant": "#663a43",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f7",
+                        "secondary-container": "#fd8ca0",
+                        "primary-fixed": "#ffd9df",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "on-primary-fixed": "#330f19",
+                        "on-secondary-container": "#772237",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7b4b55",
+                        "tertiary-fixed": "#f2dee0",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e4e2e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "stack-lg": "48px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": [
+                            "Be Vietnam Pro"
+                        ],
+                        "title-md": [
+                            "Quicksand"
+                        ],
+                        "headline-lg-mobile": [
+                            "Quicksand"
+                        ],
+                        "display-lg": [
+                            "Quicksand"
+                        ],
+                        "price-display": [
+                            "Be Vietnam Pro"
+                        ],
+                        "headline-lg": [
+                            "Quicksand"
+                        ],
+                        "body-md": [
+                            "Be Vietnam Pro"
+                        ],
+                        "label-md": [
+                            "Be Vietnam Pro"
+                        ]
+                    },
+                    "fontSize": {
+                        "body-lg": [
+                            "18px",
+                            {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "title-md": [
+                            "20px",
+                            {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "headline-lg-mobile": [
+                            "28px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "display-lg": [
+                            "48px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "price-display": [
+                            "22px",
+                            {
+                                "lineHeight": "1",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "headline-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-md": [
+                            "14px",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glow-shadow {
+            box-shadow: 0 20px 40px rgba(129, 81, 90, 0.15);
+        }
+
+        .btn-press:active {
+            transform: scale(0.98);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Custom Scrollbar for Chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: #e4e2e0;
+            border-radius: 10px;
+        }
+
+        /* Typing animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background min-h-screen text-on-background antialiased flex flex-col font-body-md text-body-md overflow-x-hidden">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+            <!-- Mobile Menu Placeholder -->
+            <div class="md:hidden flex-1">
+                <button id="mobile-menu-toggle"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-1 items-center gap-stack-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">Shop</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="shop.html">New In</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                    href="club.html">Lovelle Club</a>
+            </div>
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+                <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                    href="index.html">Lovelle Atelier</a>
+            </div>
+            <!-- Trailing Icons -->
+            <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+                <button onclick="window.location.href='chat.html'"
+                    class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="absolute top-1 right-1 flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                </button>
+                <button onclick="window.location.href='favorite.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                </button>
+                <button onclick="window.location.href='cart.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </button>
+                <button onclick="window.location.href='profile.html'"
+                    class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <!-- Main Content Canvas -->
+    <main class="w-full h-screen pt-[76px] flex flex-col overflow-hidden">
+        <!-- Dual Panel Chat Layout -->
+        <div class="w-full flex-1 flex flex-col md:flex-row bg-surface-container-lowest overflow-hidden">
+            <!-- Left Sidebar (Compact) -->
+            <div
+                class="w-full md:w-80 border-b md:border-b-0 md:border-r border-surface-container bg-surface flex flex-col shrink-0 hidden md:flex">
+                <!-- Sidebar Header -->
+                <div class="p-stack-md border-b border-surface-container flex items-center gap-gutter">
+                    <div class="relative">
+                        <div
+                            class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-title-md shadow-sm">
+                            LA</div>
+                        <div
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-400 border-2 border-surface rounded-full shadow-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="font-title-md text-title-md text-on-surface tracking-tight font-semibold">Lovelle
+                            Support</h2>
+                        <p class="font-label-md text-label-md text-on-surface-variant opacity-80">Admin</p>
+                    </div>
+                </div>
+                <!-- Context Widget -->
+                <div class="p-stack-md flex-grow">
+                    <p
+                        class="font-label-md text-label-md text-on-surface-variant mb-stack-sm uppercase tracking-wider text-xs font-bold">
+                        Currently Viewing</p>
+                    <div class="bg-surface-container-lowest rounded-DEFAULT p-gutter flex gap-gutter items-center border border-surface-container shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                        onclick="window.location.href='shop.html'">
+                        <div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden shrink-0">
+                            <img alt="Dusty Rose Lace Top" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqQwGb5fAuBBKoY2T3v6FYaCJFr-Ps0cOPuPYY0W0dxleEssJrq88WqQcKAy8vxbSsQcfWlp6kosEwagr4u7C9osPtPZwtZzMD1_5S7DRn3Zoz4jYJ-r-3xENSucsDFdvSz4Bpl5HzRCHUV4VHTClX_vVW--Jf9W_ZlLpdpLfaUBtehyEj1yLPBPCScS4VrmZZ3-snhVJ4RtNLsxxMoTT_59DB11FmGxFrk9d1JXudo6eTCGdvr1XUD9GinoqjRibZK9JvROoY_7Tl" />
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-title-md text-body-md text-on-surface truncate">Dusty Rose Lace Top</h3>
+                            <p class="font-price-display text-price-display text-primary mt-1 text-lg">Rp 330.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Chat Stream) -->
+            <div class="flex-1 flex flex-col bg-background relative h-full">
+                <!-- Chat Header -->
+                <div
+                    class="p-gutter md:px-stack-md md:py-gutter border-b border-surface-container bg-surface-container-lowest/80 glass-panel flex items-center justify-between z-10">
+                    <div class="flex items-center gap-gutter">
+                        <div class="md:hidden relative">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-body-md shadow-sm">
+                                LA</div>
+                            <div
+                                class="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-surface rounded-full shadow-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <h2
+                                class="font-title-md text-title-md text-on-surface flex items-center gap-2 font-semibold">
+                                Lovelle Atelier <span class="material-symbols-outlined text-primary text-sm icon-fill"
+                                    data-icon="verified">verified</span></h2>
+                            <p class="font-label-md text-xs text-on-surface-variant">Typically replies in minutes ✨</p>
+                        </div>
+                    </div>
+                    <button
+                        class="p-2 text-on-surface-variant hover:text-primary transition-colors btn-press md:hidden">
+                        <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+                    </button>
+                </div>
+
+                <!-- Message Stream -->
+                <div id="message-stream"
+                    class="flex-1 overflow-y-auto chat-scroll p-container-margin md:p-stack-md flex flex-col gap-stack-md bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyMjMsIDIwNCwgMjA2LCAwLjIpIi8+PC9zdmc+')]">
+                    <!-- Timestamp -->
+                    <div class="flex justify-center">
+                        <span
+                            class="bg-surface-container px-3 py-1 rounded-full font-label-md text-xs text-on-surface-variant shadow-sm">Today,
+                            10:45 AM</span>
+                    </div>
+                    <!-- Admin Message -->
+                    <div class="flex gap-gutter max-w-[85%] self-start">
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-xs shrink-0 hidden md:flex shadow-sm mt-auto">
+                            LA</div>
+                        <div class="flex flex-col gap-1">
+                            <div
+                                class="bg-surface-container-low px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm border border-surface-container">
+                                <p class="font-body-md text-body-md text-on-surface">Hi there! Welcome to Lovelle
+                                    Atelier 💖 How can I help you sparkle today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- User Message -->
+                    <div class="flex flex-col gap-1 max-w-[85%] self-end items-end mt-4">
+                        <div class="bg-primary-container px-4 py-3 rounded-2xl rounded-br-sm shadow-sm">
+                            <p class="font-body-md text-body-md text-on-primary-fixed">Hi! I absolutely love the Dusty
+                                Rose Lace Top. 😍 Could you tell me if it runs true to size?</p>
+                        </div>
+                        <span
+                            class="font-label-md text-xs text-on-surface-variant flex items-center gap-1 mt-1 opacity-70">
+                            11:08 AM <span class="material-symbols-outlined text-[14px] icon-fill">done_all</span>
+                        </span>
+                    </div>
+                    <!-- Admin Message with Attachment -->
+                    <div class="flex gap-gutter max-w-[85%] self-start mt-2">
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-xs shrink-0 hidden md:flex shadow-sm mt-auto">
+                            LA</div>
+                        <div class="flex flex-col gap-1">
+                            <div
+                                class="bg-surface-container-low p-2 rounded-2xl rounded-bl-sm shadow-sm border border-surface-container">
+                                <img alt="Detail rose pink lace" class="rounded-xl w-64 h-48 object-cover mb-2"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD41ePcNN8n65jXzFqnLiDWKk9FKa2VgOJjhqhjGK9E8-j0Pim4NdKHunxxRgUu-LrxD7DftT-Z3_vcgptxjBW2VlOPg9oT9RyvpaLmguVY0kE7OPy30FdKagU6PLjiWBMMTjGnB3pGO7hulqIz7YMK4OYt-Q5YrcdlFlzuLRNodskIWE3SYqaiYlFTIQ9q4HYLCC-blciVyBzGMDlaxNPJyaeIH7fbz6m6EeL0ZiEidfcXmEhJwNVdWIL3oWmd4el5VcZjN_EgR73v" />
+                                <p class="font-body-md text-body-md text-on-surface px-2 pb-1">It generally runs true to
+                                    size, but the fabric has a lovely little stretch to it for a snug, flattering fit!
+                                    We recommend your usual size. Here is a closer look at the fabric detailing. ✨</p>
+                            </div>
+                            <span class="font-label-md text-xs text-on-surface-variant opacity-70 ml-2">11:15 AM</span>
+                        </div>
+                    </div>
+                    <!-- User Message -->
+                    <div class="flex flex-col gap-1 max-w-[85%] self-end items-end mt-2">
+                        <div class="bg-primary-container px-4 py-3 rounded-2xl rounded-br-sm shadow-sm">
+                            <p class="font-body-md text-body-md text-on-primary-fixed">Oh that is gorgeous! I'll take a
+                                medium then. Thank you!</p>
+                        </div>
+                        <span class="font-label-md text-[11px] text-on-surface-variant flex items-center gap-1 mt-1">
+                            Seen 11:20 AM 🤍
+                        </span>
+                    </div>
+
+                    <!-- Typing Indicator Widget (hidden by default) -->
+                    <div id="typing-indicator" class="flex gap-gutter max-w-[85%] self-start mt-2 hidden animate-pulse">
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-xs shrink-0 hidden md:flex shadow-sm mt-auto">
+                            LA</div>
+                        <div
+                            class="bg-surface-container-low px-4 py-4 rounded-2xl rounded-bl-sm shadow-sm border border-surface-container flex items-center gap-1 h-10 animate-pulse-soft">
+                            <div class="w-1.5 h-1.5 bg-outline rounded-full typing-dot"></div>
+                            <div class="w-1.5 h-1.5 bg-outline rounded-full typing-dot"></div>
+                            <div class="w-1.5 h-1.5 bg-outline rounded-full typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-gutter border-t border-surface-container bg-surface-container-lowest/90 glass-panel">
+                    <form id="chat-form" onsubmit="sendMessage(event)" class="relative flex items-center gap-2">
+                        <button type="button" onclick="alert('Choose a file attachment to share with support 📎')"
+                            class="p-3 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-low btn-press shrink-0">
+                            <span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                        </button>
+                        <div class="flex-1 relative">
+                            <input id="chat-input" required autocomplete="off"
+                                class="w-full bg-[#FFF5F6] border border-surface-container focus:border-primary focus:ring-1 focus:ring-primary rounded-full py-3 px-5 font-body-md text-body-md text-on-surface placeholder:text-[#d5c2c4] shadow-inner outline-none transition-all"
+                                placeholder="Tanyakan sesuatu yang menggemaskan..." type="text" />
+                            <button type="button" onclick="alert('Emojis keyboard triggered! 😊🎀🌸')"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-on-surface-variant hover:text-primary transition-colors btn-press">
+                                <span class="material-symbols-outlined text-lg" data-icon="mood">mood</span>
+                            </button>
+                        </div>
+                        <button type="submit"
+                            class="w-12 h-12 bg-primary hover:bg-secondary text-on-primary rounded-full flex items-center justify-center shadow-[0_8px_20px_rgba(129,81,90,0.25)] btn-press transition-all shrink-0">
+                            <span class="material-symbols-outlined pl-1" data-icon="send">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script>
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.96)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = '';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = '';
+            });
+        });
+
+        // Chat Mechanics
+        const messageStream = document.getElementById('message-stream');
+        const chatInput = document.getElementById('chat-input');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        const adminReplies = [
+            "Aww, that's such a lovely question! 🌸 The Dusty Rose Lace Top is indeed one of our absolute favorites. Let me know if you want us to reserve a medium size for you! 🎀",
+            "Our stylists are currently packaging the new archive arrivals drops, but I can help you check stock in any size! Lovelle Club members also get next-day express shipping! ✨",
+            "Thank you for shopping with us! Let me know if you need assistance with checking out or sizing guides. Have a beautiful day! 💕",
+            "That's so chic! We have matching ribbon drop accessories in the archive shop that would complete this coquette look perfectly. Let me know if you'd like the link! 🛍️"
+        ];
+
+        let replyIndex = 0;
+
+        function formatTime() {
+            const date = new Date();
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            return `${hours}:${minutes} ${ampm}`;
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Append user message
+            const timeStr = formatTime();
+            const userMsgHtml = `
+            <div class="flex flex-col gap-1 max-w-[85%] self-end items-end mt-4 animate-fade-in">
+                <div class="bg-primary-container px-4 py-3 rounded-2xl rounded-br-sm shadow-sm">
+                    <p class="font-body-md text-body-md text-on-primary-fixed">${text}</p>
+                </div>
+                <span class="font-label-md text-xs text-on-surface-variant flex items-center gap-1 mt-1 opacity-70">
+                    ${timeStr} <span class="material-symbols-outlined text-[14px] icon-fill">done_all</span>
+                </span>
+            </div>
+        `;
+
+            // Hide typing indicator before append so it remains at the bottom
+            typingIndicator.classList.add('hidden');
+            messageStream.innerHTML += userMsgHtml;
+            messageStream.appendChild(typingIndicator); // move typing indicator to bottom
+
+            chatInput.value = '';
+            messageStream.scrollTop = messageStream.scrollHeight;
+
+            // Trigger typing and admin response
+            setTimeout(() => {
+                typingIndicator.classList.remove('hidden');
+                messageStream.scrollTop = messageStream.scrollHeight;
+
+                setTimeout(() => {
+                    typingIndicator.classList.add('hidden');
+
+                    // Select reply based on keyword or index
+                    let reply = adminReplies[replyIndex];
+                    replyIndex = (replyIndex + 1) % adminReplies.length;
+
+                    if (text.toLowerCase().includes('size') || text.toLowerCase().includes('ukuran')) {
+                        reply = "Our sizing runs true to standard size chart, but our knits and lace garments have gentle stretch. We recommend ordering your normal size, or you can check our sizing charts in the Wardrobe Archive! 🌸";
+                    } else if (text.toLowerCase().includes('shipping') || text.toLowerCase().includes('ongkir')) {
+                        reply = "We offer Free Shipping on all orders above Rp 1.500.000! Express shipping takes 1-2 days and standard delivery takes 3-5 days. Let me know if you need shipment tracking! 🚚🎀";
+                    } else if (text.toLowerCase().includes('discount') || text.toLowerCase().includes('diskon')) {
+                        reply = "Lovelle Club members get 15% off their first order with code LOVELLECLUB15! Let me know if you need help applying it to your Shopping Bag! 💌";
+                    }
+
+                    const adminMsgHtml = `
+                    <div class="flex gap-gutter max-w-[85%] self-start mt-2 animate-fade-in">
+                        <div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-title-md text-xs shrink-0 hidden md:flex shadow-sm mt-auto">LA</div>
+                        <div class="flex flex-col gap-1">
+                            <div class="bg-surface-container-low px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm border border-surface-container">
+                                <p class="font-body-md text-body-md text-on-surface">${reply}</p>
+                            </div>
+                            <span class="font-label-md text-xs text-on-surface-variant opacity-70 ml-2">${formatTime()}</span>
+                        </div>
+                    </div>
+                `;
+
+                    messageStream.innerHTML += adminMsgHtml;
+                    messageStream.appendChild(typingIndicator);
+                    messageStream.scrollTop = messageStream.scrollHeight;
+                }, 1500);
+
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

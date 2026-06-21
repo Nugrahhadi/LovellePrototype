@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Our Wardrobe Archive 🎀 - Lovelle Atelier</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e4e2e0",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f5f3f1",
+                        "on-surface-variant": "#514345",
+                        "secondary": "#9c3f53",
+                        "on-tertiary-container": "#645657",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#dfccce",
+                        "surface-tint": "#81515a",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1b",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb2bd",
+                        "outline": "#837375",
+                        "on-primary-fixed": "#330f19",
+                        "inverse-surface": "#30302f",
+                        "tertiary": "#695b5d",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#d5c2c4",
+                        "tertiary-fixed": "#f2dee0",
+                        "surface-container-highest": "#e4e2e0",
+                        "surface-container": "#efedec",
+                        "surface-container-high": "#e9e8e6",
+                        "surface": "#fbf9f7",
+                        "primary-container": "#ffc0cb",
+                        "on-tertiary-fixed-variant": "#514345",
+                        "primary-fixed": "#ffd9df",
+                        "surface-bright": "#fbf9f7",
+                        "primary": "#81515a",
+                        "secondary-container": "#fd8ca0",
+                        "primary-fixed-dim": "#f4b6c1",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#23191b",
+                        "on-background": "#1b1c1b",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-secondary-container": "#772237",
+                        "on-primary-fixed-variant": "#663a43",
+                        "background": "#fbf9f7",
+                        "surface-dim": "#dbdad8",
+                        "outline-variant": "#d5c2c4",
+                        "on-primary-container": "#7b4b55",
+                        "inverse-primary": "#f4b6c1",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-secondary-fixed": "#400013",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#7e273c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "container-margin": "20px",
+                        "unit": "4px",
+                        "stack-lg": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "price-display": ["Be Vietnam Pro"],
+                        "title-md": ["Quicksand"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "display-lg": ["Quicksand"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "price-display": ["22px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDFB;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glow-shadow {
+            box-shadow: 0 20px 40px rgba(129, 81, 90, 0.15);
+        }
+
+        .card-glow-shadow {
+            box-shadow: 0 10px 30px rgba(129, 81, 90, 0.08);
+        }
+
+        .gingham-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 192, 203, 0.1) 25%, transparent 25%, transparent 75%, rgba(255, 192, 203, 0.1) 75%, rgba(255, 192, 203, 0.1)), repeating-linear-gradient(45deg, rgba(255, 192, 203, 0.1) 25%, #FFFDFB 25%, #FFFDFB 75%, rgba(255, 192, 203, 0.1) 75%, rgba(255, 192, 203, 0.1));
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="text-on-surface">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-[0_20px_40px_rgba(129,81,90,0.15)] bg-surface-container-low/50 dark:bg-surface-container-low/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-container-margin md:px-[80px] py-4 w-full">
+        <!-- Mobile Menu Placeholder -->
+        <div class="md:hidden flex-1">
+            <button id="mobile-menu-toggle"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300">
+                <span class="material-symbols-outlined" data-icon="menu">menu</span>
+            </button>
+        </div>
+        <!-- Navigation Links (Desktop) -->
+        <div class="hidden md:flex flex-1 items-center gap-stack-md">
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">Shop</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="shop.html">New In</a>
+            <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md"
+                href="club.html">Lovelle Club</a>
+        </div>
+        <!-- Brand Logo -->
+        <div class="flex-shrink-0 text-center flex-1 md:flex-none">
+            <a class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight italic"
+                href="index.html">Lovelle Atelier</a>
+        </div>
+        <!-- Trailing Icons -->
+        <div class="flex flex-1 justify-end items-center gap-stack-sm md:gap-gutter">
+            <button onclick="window.location.href='chat.html'"
+                class="relative p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                <span class="absolute top-1 right-1 flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                </span>
+            </button>
+            <button onclick="window.location.href='favorite.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+            </button>
+            <button onclick="window.location.href='cart.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200 relative">
+                <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+            </button>
+            <button onclick="window.location.href='profile.html'"
+                class="p-2 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300 hover:scale-95 transition-transform duration-200">
+                <span class="material-symbols-outlined" data-icon="person">person</span>
+            </button>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-40 bg-surface-container-lowest/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+        <a class="text-primary font-display-lg text-[32px] tracking-tight mb-4" href="index.html">Lovelle Atelier</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">Shop</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="shop.html">New In</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-display-lg text-2xl"
+            href="club.html">Lovelle Club</a>
+    </div>
+
+    <!-- Main Canvas -->
+    <main class="pt-[76px] pb-stack-lg max-w-7xl mx-auto px-container-margin">
+        <!-- Header & Search -->
+        <header class="text-center mb-stack-lg flex flex-col items-center">
+            <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-stack-sm">Our Wardrobe
+                Archive 🎀</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md max-w-2xl">Curated collections for
+                the modern muse. Soft textures, delicate silhouettes, and effortless charm.</p>
+            <div class="relative w-full max-w-md">
+                <input id="search-input"
+                    class="w-full bg-[#FFF5F6] border border-[#FFF5F6] text-on-surface font-body-md text-body-md rounded-full py-3 px-6 pl-12 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-outline transition-all shadow-sm"
+                    placeholder="Search for silk bows, lace dresses..." type="text" />
+                <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+            </div>
+        </header>
+
+        <!-- Filter Row -->
+        <section class="mb-stack-lg overflow-x-auto pb-4 no-scrollbar">
+            <div id="filter-buttons" class="flex gap-gutter md:justify-center w-max md:w-auto mx-auto px-4 md:px-0">
+                <button data-filter="all"
+                    class="bg-primary text-on-primary font-label-md text-label-md rounded-full px-6 py-2 shadow-md hover:scale-98 transition-transform">All
+                    Items</button>
+                <button data-filter="tops"
+                    class="bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full px-6 py-2 hover:border-primary hover:text-primary transition-colors">Tops</button>
+                <button data-filter="dresses"
+                    class="bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full px-6 py-2 hover:border-primary hover:text-primary transition-colors">Dresses</button>
+                <button data-filter="skirts"
+                    class="bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full px-6 py-2 hover:border-primary hover:text-primary transition-colors">Skirts</button>
+                <button data-filter="accessories"
+                    class="bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full px-6 py-2 hover:border-primary hover:text-primary transition-colors">Accessories</button>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-gutter md:gap-stack-md">
+            <!-- Card 1 -->
+            <article data-category="tops" data-name="Silk Ribbon Camisole"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Model wearing a soft pink silk camisole top" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrBDiyl88kGF6R6q_7-07TSnqAh2cMTfgH1iH8qWvA37SZU2YJp-EZ41oaCvlIaH2OidSp9ZxjCHLNBTjw6ilXHaNoYHccTi6osPN-lIod6h-wHehzHGRbEfEfJbz9X_iw58ZXSTF6xJ-3i-sfHKOvfHFUXCqpIDfJnFkq0xaxf9dBKY4jJvlWKgY0c_sv0j65DSlNCFms0aNElDDVsG-c02JIVJa58rXmxot0H-VH0FAltg5k1h-HV_peytweabGrZdjbNLIEvn0f" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Silk Ribbon Camisole')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                    <div
+                        class="absolute top-3 left-3 bg-primary-container text-on-primary-container font-label-md text-xs px-2 py-1 rounded-full shadow-sm">
+                        Best Seller</div>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Silk Ribbon Camisole</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Soft Baby Pink</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 360.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Silk Ribbon Camisole', 'Rp 360.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-category="skirts" data-name="Cloud Ruffle Skirt"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Model wearing a white ruffled mini skirt" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjkvW7p_amgWWgMV_V_Q0PP86ZUmdg7-jM_V3QtLWl45pghx8GsX2pX9hAjCjoUVE8wae6BWjgvMtWvyUYLqsZxWqbirXtugIqAj8pooHJHNK_6tf6n6uHZ2f99NfM_V_gPJZwoOGwrx4r4iwuwWef2zVoDNnMtGNVfN68_RMfpypeonaQE_2eZCluDyTkxK3b_u-4rgH40SXLHYKkulhZITO5OIQqTRn6Ahpuwyj1OxN6_AJG5yEV5RNGotkVUb64qvqRvoKU_w-F" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Cloud Ruffle Skirt')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Cloud Ruffle Skirt</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Creamy Vanilla</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 435.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Cloud Ruffle Skirt', 'Rp 435.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-category="dresses" data-name="Juliette Lace Slip"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Model wearing a delicate lace slip dress" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7mIhf09z4ALTIM0Iu8Iz6U1t6Q4Dqjrz7XxeSEIt-CCX2J1ChuaoD9o3Armguiy_SmroBg-Eo3DKpFEYy45npniUS5szxcTrJB6_n7rbZsjUAeT4-BKRdSNloG_obGdL76mXxSMM4lWgd9HZ_WquofHjKDUSdMpbYEBlAJTu4Xs02iGV7HEVK2Jt-ZyfU_XU83zBJs78UXeRNbi9BtNw2GgNKZZhmwBNAzUz1e9RSt4SNJJbwmCJfmV1KeS3M7gzAxLXjLqXh1p2M" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Juliette Lace Slip')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                    <div
+                        class="absolute top-3 left-3 bg-secondary-fixed-dim text-on-secondary-fixed font-label-md text-xs px-2 py-1 rounded-full shadow-sm">
+                        Restocked!</div>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Juliette Lace Slip</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Vintage Ivory</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 420.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Juliette Lace Slip', 'Rp 420.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-category="accessories" data-name="Pearl Drop Bow"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Close up of a pearl and ribbon hair bow accessory" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_RmhWiROEmzEtMBiDoDTOL1exAfb_WMWbgkA5pfqaTi6Rg8NYbNstKt_uo4BQglmjajqg5mrwya3fYXUt49v-HLdgKspLJP58Q8BZQmHPi-sMMbjj_7txFKbZO5T5RNN3jFDylOSctEucN-F2SNN46nHZUxoBRn-PCIz5oKrh-piUTApToLt0_gILa-UTWTZyYUglH-zSdwUxkIIaOksJVJK9bGDkdL_P9-ZmRzJrX9oYSSOmbcubsqvoUahAd4XyDeC8itHuyXQC" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Pearl Drop Bow')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Pearl Drop Bow</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Blush Pink / Pearl</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 270.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Pearl Drop Bow', 'Rp 270.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-category="tops" data-name="Ethereal Mesh Top"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Model wearing a sheer mesh overlay top" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAB7eQujKXZkFEiV1O4yTv5XbPmKmD7J1iLJtZxsiXFvpbWQGl5s1DdaNkQhe7gLANGXogyoQ2bXnKois8qCB1v--8YPzHjMduQtbxkqULSwYDLjfEVyi8bR4Axze4Sg7A5XkFPSFvc5Fnb3xlJH-8OKMUsXsXUGBJkOs7o5pOsw-Wwh1yF_DgIumzewJdvoyjBcglOi7uJFoYtfGuq0a_cqRPUTk127VrXHmlQevZIZjsDuQ8sk_ymRhhbmTGk-WUaP0nCHRe7kFP" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Ethereal Mesh Top')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Ethereal Mesh Top</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Snow White</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 330.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Ethereal Mesh Top', 'Rp 330.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-category="dresses" data-name="Ethereal Lace Midi"
+                class="product-card group flex flex-col bg-[#FFFDFB] rounded-[1.5rem] p-3 card-glow-shadow transition-transform hover:-translate-y-1 cursor-pointer"
+                onclick="window.location.href='detail.html'">
+                <div class="relative aspect-[3/4] w-full mb-3 rounded-DEFAULT overflow-hidden bg-surface-container-low">
+                    <img alt="Model wearing a delicate lace slip dress" class="object-cover w-full h-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfrm86sefQ3Z7wrwRxwKlFLlqCTs9d2AAhTXdM1bB_Sy67t45FMzgUtcegcmvU_n9TbVPH7mFFEHopjxVxiPKjcEt1zD-4AJ0-OWzeK6AxWzMTmG0vvUAeURVehtbkcnbmSIHRP3W0ugij00vwMV62Jai-R7Qs-u-ExsEyTY1ag-s5LfUaQh1Hi94PH57WifA8bv7RbvHidR0KeNIb8kl4MfR7uxQ4m3tSr9QTkOZK0uR0asdJRe9YNgH0y6kfy3P7Qevkz0XiMpPH" />
+                    <button
+                        class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary transition-colors z-10 shadow-sm"
+                        onclick="toggleWishlist(this, 'Ethereal Lace Midi')">
+                        <span class="material-symbols-outlined text-sm">favorite</span>
+                    </button>
+                    <div
+                        class="absolute top-3 left-3 bg-primary-container text-on-primary-container font-label-md text-xs px-2 py-1 rounded-full shadow-sm">
+                        Popular</div>
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-md text-[16px] text-on-surface mb-1">Ethereal Lace Midi</h3>
+                        <p class="font-body-md text-[13px] text-on-surface-variant mb-2">Vintage Ivory</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <span class="font-price-display text-price-display text-primary">Rp 1.800.000</span>
+                        <button
+                            class="bg-transparent border border-primary text-primary font-label-md text-[12px] px-3 py-1 rounded-full hover:bg-primary hover:text-on-primary transition-colors"
+                            onclick="addToBag('Ethereal Lace Midi', 'Rp 1.800.000')">+ Add</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Gingham Promotional Section -->
+    <section class="max-w-7xl mx-auto px-container-margin mb-stack-lg">
+        <div
+            class="gingham-pattern rounded-lg p-stack-md md:p-stack-lg flex flex-col items-center justify-center text-center shadow-sm">
+            <div class="bg-surface/90 backdrop-blur-sm p-8 rounded-DEFAULT max-w-xl shadow-sm border border-white">
+                <h2 class="font-display-lg text-headline-lg-mobile text-primary mb-2">Join the Lovelle Club 💌</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-6">Unlock secret sales, early access to
+                    new collections, and a little birthday gift.</p>
+                <form
+                    onsubmit="event.preventDefault(); alert('Subscribed! Check your email for confirmation 🎀'); this.reset();"
+                    class="flex gap-2 justify-center">
+                    <input required
+                        class="w-full max-w-[250px] bg-white border border-outline-variant text-on-surface font-body-md text-body-md rounded-full py-2 px-4 focus:outline-none focus:border-primary"
+                        placeholder="your@email.com" type="email" />
+                    <button
+                        class="bg-primary text-on-primary font-label-md text-label-md rounded-full px-6 py-2 shadow-sm hover:scale-95 transition-transform">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest text-secondary full-width rounded-t-lg w-full px-container-margin py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md mt-auto border-t border-surface-variant/20">
+        <div class="flex flex-col gap-4">
+            <a href="index.html" class="hover:opacity-80 transition-opacity">
+                <span class="font-display-lg text-headline-lg text-primary">Lovelle Atelier</span>
+            </a>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting micro-luxury and soft
+                aesthetics for the modern romantic.</p>
+        </div>
+        <div class="flex gap-16 flex-wrap md:flex-nowrap">
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Discover</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Our Story</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Sourcing</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Services</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="shop.html">Appointments</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm"
+                    href="tracking.html">Shipping</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-title-md text-sm text-primary font-semibold tracking-wider uppercase">Follow Us</span>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-sm flex items-center gap-1"
+                    href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+        </div>
+        <div
+            class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant text-sm flex flex-col gap-3 items-start md:items-end">
+            <div class="text-sm text-on-surface-variant flex flex-col gap-1 text-left md:text-right items-start md:items-end">
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span
+                        class="material-symbols-outlined text-[18px]">location_on</span> Jl. Kemang Raya No. 12, Jakarta
+                    Selatan, 12730</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">call</span> +62
+                    812-3456-7890</p>
+                <p class="flex items-center gap-2 justify-start md:justify-end"><span class="material-symbols-outlined text-[18px]">mail</span>
+                    contact@lovelleatelier.com</p>
+            </div>
+            <p class="mt-2">© 2026 Lovelle Atelier. Crafted with love.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        toggleBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Wishlist Logic
+        const wishlist = new Set();
+        function toggleWishlist(btn, productName) {
+            event.stopPropagation();
+            const iconSpan = btn.querySelector('.material-symbols-outlined');
+            if (wishlist.has(productName)) {
+                wishlist.delete(productName);
+                iconSpan.classList.remove('icon-fill');
+                alert(`Removed ${productName} from Wishlist`);
+            } else {
+                wishlist.add(productName);
+                iconSpan.classList.add('icon-fill');
+                alert(`Added ${productName} to Wishlist 💖`);
+            }
+        }
+
+        function filterByFavorites() {
+            const cards = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                if (wishlist.has(name)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (visibleCount === 0) {
+                alert("No favorites added yet! Click the heart icons on products to add favorites 💖");
+                // reset filter
+                cards.forEach(card => card.style.display = 'flex');
+            }
+        }
+
+        // Add to Bag Logic
+        function addToBag(productName, price) {
+            event.stopPropagation();
+            alert(`Successfully added ${productName} (${price}) to your bag! 🛍️`);
+        }
+
+        // Category Filter and Real-Time Search Logic
+        const filterButtons = document.querySelectorAll('#filter-buttons button');
+        const searchInput = document.getElementById('search-input');
+        const productCards = document.querySelectorAll('.product-card');
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        function updateGrid() {
+            productCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const name = card.getAttribute('data-name').toLowerCase();
+
+                const matchesCategory = (currentFilter === 'all' || category === currentFilter);
+                const matchesSearch = name.includes(searchQuery);
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles for all filter buttons
+                filterButtons.forEach(b => {
+                    b.className = 'bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full px-6 py-2 hover:border-primary hover:text-primary transition-colors';
+                });
+
+                // Set active style for current button
+                btn.className = 'bg-primary text-on-primary font-label-md text-label-md rounded-full px-6 py-2 shadow-md hover:scale-98 transition-transform';
+
+                currentFilter = btn.getAttribute('data-filter');
+                updateGrid();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            updateGrid();
+        });
+
+        // Check for query parameters on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            if (filterParam === 'favorites') {
+                setTimeout(() => {
+                    filterByFavorites();
+                }, 100);
+            }
+        });
+    </script>
+</body>
+
+</html>
